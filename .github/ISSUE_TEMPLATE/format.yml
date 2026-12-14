@@ -1,0 +1,24 @@
+name: File format request
+description: A file format or variant InfraLens should read.
+labels: ["type:format"]
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Never attach a real file. Name the format, the software that writes it and its version."
+  - type: input
+    id: format
+    attributes:
+      label: Format and extension
+      placeholder: "e.g. .tin, .e57, .gpkg raster tiles"
+    validations:
+      required: true
+  - type: input
+    id: writer
+    attributes:
+      label: Software and version that writes it
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to see or check in it?
+    validations:
+      required: true

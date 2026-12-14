@@ -1,0 +1,67 @@
+name: Bug
+description: Something InfraLens does wrong.
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Never post project files, client or project names, real coordinates, file paths, drawings or screenshots of real data, logs, connection details or licence keys. Reproduce with **InfraLens: Open Sample Site** or a small made-up file.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you post
+      options:
+        - label: I removed file names, paths, coordinates and project content from everything below.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: InfraLens version
+      placeholder: "0.3.4"
+    validations:
+      required: true
+  - type: input
+    id: editor
+    attributes:
+      label: Editor and version
+      placeholder: "VS Code 1.107, Cursor 2.1, Antigravity..."
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux, Remote (SSH / WSL / container)]
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: File kind
+      options: [DWG, DXF, GeoTIFF / DEM, LandXML, LAS / LAZ / point cloud, Shapefile, GeoPackage, File Geodatabase, GeoJSON / KML / GPX, GeoParquet / FlatGeobuf, HEC-RAS, PDF plan set, CSV / Excel table, Mesh (OBJ / PLY / STL), IFC, Other, Not about a file]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: File size
+      options: [Under 10 MB, 10-100 MB, 100 MB-1 GB, 1-10 GB, Over 10 GB, Not about a file]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open Sample Site\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics excerpt (optional)
+      description: From InfraLens > Run Diagnostics. Read it first and paste only what matters.
+      render: text
