@@ -1,0 +1,65 @@
+# InfraLens by FoundryEight
+
+**See what your engineering data actually says.** Open, inspect, query and compare engineering data
+across your entire stack. Built for engineers and their AI agents. Read-only. Offline. On your
+machine.
+
+InfraLens is an extension for VS Code and editors built on it (Cursor, Windsurf, Antigravity), with
+an MCP server for AI agents. It reads DWG, DXF, File Geodatabase, GeoTIFF, LandXML, LAS/LAZ,
+HEC-RAS, PDF plan sets, GeoPackage, GeoParquet, Shapefile and more.
+
+This is the public home of InfraLens: issues and requests, screenshots, agent skills, and the terms
+and privacy notice. **The source code is not here and is not public.**
+
+![Three million LiDAR points over a terrain, in 3D with eye-dome lighting](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/5-lidar-3-million-points.png)
+
+![Terrain, a LandXML embankment design, LiDAR returns and a HEC-RAS water surface in one section](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/6-hecras-design-lidar-section.png)
+
+![Orbit around the sample terrain and LiDAR](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/orbit.gif)
+
+## Get it
+
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=foundryeight.infralens)
+- In the editor: Extensions, search **InfraLens**.
+
+InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
+for bidding or construction.
+
+## Report a problem or ask for something
+
+[Open an issue](https://github.com/foundryeight/infralens-community/issues/new/choose): a bug, a
+feature, or a file format you need.
+
+**Issues here are public.** Never post project files, client or project names, real coordinates,
+file paths, drawings, screenshots of real data, logs, connection details or licence keys. Reproduce
+the problem with **InfraLens: Open Sample Site** or a small made-up file, and attach the report from
+**InfraLens: Run Diagnostics** only after you have read it.
+
+Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue for them.
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| [TERMS.md](TERMS.md) | The InfraLens Interim Preview Terms (the licence InfraLens ships and asks you to accept) |
+| [PRIVACY.md](PRIVACY.md) | What InfraLens does and does not do with your data |
+| [SUPPORT.md](SUPPORT.md) | How to get help |
+| [skills/](skills/) | Agent skill for QA with InfraLens (Claude Code and other agents that read SKILL.md) |
+| [agent-rules/](agent-rules/) | Short rules file for agents that read rules (Windsurf, Cursor) |
+| [media/](media/) | Screenshots, all of synthetic data |
+
+## More pictures
+
+![Cut and fill between existing and proposed surfaces](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/2-cut-fill.png)
+
+![Drawing and labelled contours on the terrain](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/1-terrain-contours-drawing.png)
+
+![Section through the two surfaces](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/3-cross-section.png)
+
+![LiDAR points above terrain in 3D](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/4-3d-terrain-lidar.png)
+
+Every picture here is of synthetic data that InfraLens's own scripts generate. No real project is
+shown.
+
+InfraLens is not affiliated with, sponsored or endorsed by the owners of the file formats or software
+it reads. "InfraLens" and "FoundryEight" are trademarks of Foundry Eight LLC.

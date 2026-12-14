@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/foundryeight/infralens-community/security/advisories/new
+    about: Report a vulnerability privately. Never in a public issue.
+  - name: Support guide
+    url: https://github.com/foundryeight/infralens-community/blob/main/SUPPORT.md
+    about: How to reproduce a problem without sharing project data.
