@@ -1,0 +1,39 @@
+InfraLens community repository: licences
+
+This repository is not open source. InfraLens is proprietary software of Foundry Eight LLC.
+
+Everything in this repository is licensed under the InfraLens terms in TERMS.md (the same terms are
+in server/LICENSE), except the paths listed below, which are licensed under the MIT License as each
+path's own LICENSE file, or the text below, states:
+
+  - skills/                      MIT License (text below)
+  - plugins/infralens-skills/    MIT License (plugins/infralens-skills/LICENSE)
+
+That includes the compiled InfraLens server in server/, the screenshots in media/, the documents
+and the configuration files: you may use them only as TERMS.md allows. The source code of InfraLens
+is not in this repository and is not public. "InfraLens" and "FoundryEight" are trademarks of
+Foundry Eight LLC; neither licence grants any right to them.
+
+-----------------------------------------------------------------------------------------------
+
+MIT License (for the paths listed above)
+
+Copyright (c) 2026 Foundry Eight LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

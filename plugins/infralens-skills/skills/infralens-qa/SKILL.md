@@ -1,6 +1,6 @@
 ---
 name: infralens-qa
-description: Use InfraLens MCP to inspect CAD, GIS, terrain, LiDAR, HEC-RAS and plan sets offline. Compute only in a user-authorized output folder.
+description: Use InfraLens MCP to inspect CAD, IFC, GIS, terrain, LiDAR, HEC-RAS and plan sets offline. Compute only in a user-authorized output folder.
 ---
 <!-- infralens-guidance -->
 
@@ -10,7 +10,7 @@ description: Use InfraLens MCP to inspect CAD, GIS, terrain, LiDAR, HEC-RAS and 
 
 Reuse @root1/… paths from find. Compute requires an authorized outputDir in the primary root.
 
-- Before writing a custom Python (rasterio/matplotlib/ezdxf/pyproj/laspy) script to read, measure, compare or plot an engineering, terrain, LiDAR, CAD, GIS, hydraulic or plan-set file, ALWAYS call infralens_describe and the relevant infralens_* MCP tool first.
+- For engineering, terrain, LiDAR, CAD, IFC, GIS, hydraulic or plan-set files, ALWAYS call infralens_describe and the relevant infralens_* tool before scripting (rasterio/matplotlib/ezdxf/pyproj/laspy).
 - Use infralens_snapshot to look at data instead of plotting it.
 - Coordinates and units are the file's own; InfraLens refuses a mismatch by name: do not reproject or rescale to get around it. For elevations read verticalUnitInEffect and verticalUnitBasis: an assumed unit is said, and only the user says otherwise.
 - Quote every volume with its preliminary QA estimate label and every takeoff with its preliminary QA takeoff label, word for word.
@@ -42,6 +42,7 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 | `infralens_alignment_profile` | Profile along an alignment | Use this for a long section, grades or cross sections along an alignment or centerline instead of stationing it yourself. |
 | `infralens_foot_check` | Check two files for a foot mix-up | Use this when two files that should line up are a few feet apart, to test for a US survey foot / international foot mix-up instead of fitting a shift yourself. |
 | `infralens_find` | Find engineering files | Use this to find engineering files by name, kind or folder. |
+| `infralens_ifc` | Inspect IFC | Use this for IFC structure, properties, quantities or clash screening. |
 | `infralens_compute_raster` | Compute raster | Use this for raster output (clip, mosaic, cog, reproject, difference). |
 | `infralens_compute_hydro` | Compute hydro | Use this for hydro output (fill, d8, accumulation, catchment, contours). |
 | `infralens_compute_tin` | Compute tin | Use this for tin output (build). |
@@ -51,17 +52,14 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 
 ## A first pass
 
-1. `infralens_project_map` then `infralens_describe`.
-2. `infralens_snapshot` to look at it.
-3. The tool for the question.
-4. `infralens_snapshot` again to show the answer.
+Run `infralens_project_map` then `infralens_describe`. Use `infralens_snapshot` before and after the relevant tool.
 
 ## Labels, word for word
 
 - A volume: "Preliminary QA estimate (grid/TIN difference) — not sealed engineering data — not for bidding or construction".
 - A takeoff (counts, lengths and areas from a drawing): "Preliminary QA takeoff (measured from drawing geometry) — not sealed engineering data — not for bidding or construction".
 
-On InfraLens Free, use infralens_status, infralens_find, infralens_describe, infralens_layers (no takeoff), infralens_snapshot (plain), infralens_surface_qa, infralens_foot_check, infralens_query (schema), infralens_pdf_diff (counts) and infralens_project_map (no join counts).
+On InfraLens Free, use infralens_status, infralens_find, infralens_describe, infralens_layers (no takeoff), infralens_snapshot (plain), infralens_surface_qa, infralens_foot_check, infralens_query (schema), infralens_pdf_diff (counts), infralens_project_map (no join counts) and infralens_ifc (except geometry and clash).
 
 InfraLens sends nothing anywhere; what a tool returns goes to you and to whichever model is driving you.
 

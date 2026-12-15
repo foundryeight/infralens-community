@@ -1,0 +1,35 @@
+{
+  "name": "infralens",
+  "version": "0.3.6",
+  "description": "Offline, read-only CAD, GIS, terrain and LiDAR inspection for AI agents: DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, Shapefile, GeoPackage, File Geodatabase, HEC-RAS and PDF plan sets.",
+  "contextFileName": "agent-rules/infralens.md",
+  "mcpServers": {
+    "infralens": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}server${/}dist${/}index.cjs",
+        "mcp",
+        "--roots",
+        "${workspacePath}"
+      ],
+      "env": {
+        "INFRALENS_MCP_FROM": "bundle",
+        "INFRALENS_BUNDLE_TERMS_VERSION": "d12bdad0c9f7e6498f811c3d31c2c9c1a4657b14508624dcd85e94673fed5410",
+        "INFRALENS_CHANNEL": "gemini-cli"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Accept the InfraLens terms",
+      "description": "Type true to accept the InfraLens terms (https://github.com/foundryeight/infralens-community/blob/main/TERMS.md). InfraLens does nothing until you do; only you can accept them. A new version of the terms asks again.",
+      "envVar": "INFRALENS_ACCEPT_TERMS_D12BDAD0C9F7"
+    },
+    {
+      "name": "InfraLens Pro licence key",
+      "description": "Your InfraLens Pro licence key, or none. The tools on InfraLens Free work without one. Checked on this computer, never sent anywhere.",
+      "envVar": "INFRALENS_LICENCE",
+      "sensitive": true
+    }
+  ]
+}

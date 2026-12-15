@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "infralens": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/dist/index.cjs",
+        "mcp",
+        "--roots",
+        "${INFRALENS_FOLDER}"
+      ],
+      "env": {
+        "INFRALENS_MCP_FROM": "bundle",
+        "INFRALENS_BUNDLE_TERMS_VERSION": "d12bdad0c9f7e6498f811c3d31c2c9c1a4657b14508624dcd85e94673fed5410",
+        "INFRALENS_CHANNEL": "antigravity",
+        "INFRALENS_ACCEPT_TERMS_D12BDAD0C9F7": "${INFRALENS_ACCEPT_TERMS_D12BDAD0C9F7}",
+        "INFRALENS_LICENCE": "${INFRALENS_LICENCE}"
+      },
+      "variables": [
+        {
+          "name": "INFRALENS_FOLDER",
+          "title": "Project folder",
+          "description": "The full path of the folder InfraLens may read. It reads nothing outside it and writes nothing in it."
+        },
+        {
+          "name": "INFRALENS_ACCEPT_TERMS_D12BDAD0C9F7",
+          "title": "Accept the InfraLens terms",
+          "description": "Type true to accept the InfraLens terms (https://github.com/foundryeight/infralens-community/blob/main/TERMS.md). InfraLens does nothing until you do; only you can accept them. A new version of the terms asks again.",
+          "link": "https://github.com/foundryeight/infralens-community/blob/main/TERMS.md"
+        },
+        {
+          "name": "INFRALENS_LICENCE",
+          "title": "InfraLens Pro licence key",
+          "description": "Your InfraLens Pro licence key, or none. The tools on InfraLens Free work without one. Checked on this computer, never sent anywhere.",
+          "link": "https://www.foundryeight.com/infralens/pricing/?utm_source=antigravity&utm_medium=listing&utm_campaign=infralens"
+        }
+      ]
+    }
+  }
+}

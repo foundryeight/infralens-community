@@ -1,8 +1,23 @@
 # InfraLens changelog
 
-What changed in the last 3 releases. Every release's notes are also on the extension's
+What changed in the last 4 releases. Every release's notes are also on the extension's
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
+
+## 0.3.6
+
+- Use InfraLens from Claude Desktop, Antigravity, Gemini CLI, Codex and Claude Code without VS
+  Code: a standalone MCP bundle and app plugins, released with every version.
+- Connected AI agents keep working after an update: no need to run Connect AI Agents again, and no
+  restart after accepting the terms. The terms are asked again only if they change materially.
+- Navisworks, DGN and zipped IFC files say what to export when opened.
+- Team licence keys show your seat, or that a key is shared by the team.
+- Faster cut/fill volumes, and large GeoTIFFs open faster.
+- IFC models draw more shapes, and IFC files up to 128 MiB open.
+- DWG files up to 256 MB open directly.
+- Opening a large shapefile, GeoJSON or other vector file no longer holds up the editor.
+- InfraLens may ask once, after real use, whether you would rate it. It sends nothing, and a
+  setting turns it off.
 
 ## 0.3.5
 

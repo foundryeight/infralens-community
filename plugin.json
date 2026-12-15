@@ -1,0 +1,28 @@
+{
+  "name": "infralens",
+  "displayName": "InfraLens",
+  "description": "Offline, read-only CAD, GIS, terrain and LiDAR inspection for AI agents: DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, Shapefile, GeoPackage, File Geodatabase, HEC-RAS and PDF plan sets.",
+  "version": "0.3.6",
+  "logo": "logo.png",
+  "author": {
+    "name": "Foundry Eight"
+  },
+  "homepage": "https://www.foundryeight.com/infralens/",
+  "repository": "https://github.com/foundryeight/infralens-community",
+  "license": "SEE LICENSE IN server/LICENSE",
+  "keywords": [
+    "cad",
+    "gis",
+    "dwg",
+    "lidar",
+    "geotiff",
+    "landxml",
+    "civil engineering",
+    "survey"
+  ],
+  "suggestedPrompts": [
+    "Describe the drawings, terrain and point clouds in my project folder",
+    "Sample the ground elevation at a point on my GeoTIFF",
+    "What changed between these two revisions of the DWG?"
+  ]
+}
