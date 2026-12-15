@@ -1,0 +1,21 @@
+{
+  "name": "infralens-skills",
+  "displayName": "InfraLens Skills",
+  "description": "Use InfraLens to inspect CAD, GIS, terrain, LiDAR and HEC-RAS files offline, and set it up when it is missing.",
+  "author": {
+    "name": "Foundry Eight"
+  },
+  "homepage": "https://www.foundryeight.com/infralens/",
+  "repository": "https://github.com/foundryeight/infralens-community",
+  "keywords": [
+    "infralens",
+    "gis",
+    "cad",
+    "lidar",
+    "dwg",
+    "geotiff",
+    "mcp"
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
+}

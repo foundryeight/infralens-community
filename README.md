@@ -22,6 +22,20 @@ and privacy notice. **The source code is not here and is not public.**
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=foundryeight.infralens)
 - In the editor: Extensions, search **InfraLens**.
 
+### Claude Code
+
+This repository is also a Claude Code plugin marketplace with InfraLens skills:
+
+```
+/plugin marketplace add foundryeight/infralens-community
+/plugin install infralens-skills@foundryeight
+```
+
+The skills teach Claude Code when to use InfraLens and how to set it up. The tools themselves come
+from the extension: install it, then run **InfraLens: Connect AI Agents…** in the editor.
+
+The current release is **0.3.5**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.
 
@@ -44,7 +58,9 @@ Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue fo
 | [TERMS.md](TERMS.md) | The InfraLens Interim Preview Terms (the licence InfraLens ships and asks you to accept) |
 | [PRIVACY.md](PRIVACY.md) | What InfraLens does and does not do with your data |
 | [SUPPORT.md](SUPPORT.md) | How to get help |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in recent releases |
 | [skills/](skills/) | Agent skill for QA with InfraLens (Claude Code and other agents that read SKILL.md) |
+| [plugins/](plugins/) and [.claude-plugin/](.claude-plugin/) | The Claude Code plugin marketplace: the same skill plus a setup skill |
 | [agent-rules/](agent-rules/) | Short rules file for agents that read rules (Windsurf, Cursor) |
 | [media/](media/) | Screenshots, all of synthetic data |
 
