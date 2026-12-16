@@ -4,13 +4,13 @@ Version 1, 14 December 2026. Copyright (c) 2026 Foundry Eight LLC.
 
 These are interim terms for the free public preview of InfraLens. They are plain terms the
 publisher has approved for the preview while full terms are being prepared. When the full terms are
-ready they will replace these, and InfraLens will ask you to accept them before it runs again.
+ready they will replace these.
 
-InfraLens shows these terms the first time it runs and whenever their text changes. By choosing
-Accept in the editor, by accepting at the command line's prompt or with `infralens terms --accept`,
-or by setting INFRALENS_ACCEPT_TERMS to the version of these terms, you agree to them. If you
-accept for an organisation, you confirm that you may bind it, and "you" means that organisation.
-If you do not agree, choose Decline and do not use InfraLens.
+By installing or using InfraLens (the extension, its command line, its MCP server or its bundle),
+you agree to these terms. Nothing needs to be clicked or typed. If you use InfraLens for an
+organisation, you confirm that you may bind it, and "you" means that organisation. If you do not
+agree, do not install or use InfraLens. When you start a Pro trial or buy a licence, you will be
+asked to agree to the terms that apply to it.
 
 1. Who these terms are between
 
@@ -20,7 +20,10 @@ and its MCP server (together, "InfraLens").
 
 2. The preview
 
-InfraLens is a free preview. Every feature is open; no account, key or payment is needed. InfraLens
+InfraLens is a free preview; no account, key or payment is needed. Free access to the paid
+features of pre-release builds ends at the commercial launch of InfraLens: each preview build
+carries an end date, which InfraLens shows, and until then every feature is open. After that date,
+the build's paid features ask for a licence and its free features keep working. InfraLens
 may change, gain or lose features, or stop being offered, at any time. We do not promise support,
 fixes or availability. Nothing in the preview obliges you to buy anything.
 
@@ -48,7 +51,7 @@ a. sell, rent, lend, sublicense or redistribute InfraLens to others, publish it 
 b. modify it or make derivative works of it;
 c. decompile, disassemble or reverse engineer it, except where the law that applies to you
    allows this despite this restriction;
-d. remove, bypass or disable its terms-acceptance step, licence checks, notices or labels; or
+d. remove, bypass or disable its licence checks, notices or labels; or
 e. use it in breach of export-control or sanctions laws.
 
 5. Parts licensed by others
@@ -105,13 +108,12 @@ rights you have as a consumer that cannot be waived.
 
 11. Changes and ending
 
-We may change these terms, and will replace them with full terms. Each version of these terms is
-identified by a fingerprint of its text (`infralens terms` shows it); when the text changes,
-InfraLens asks you to accept the new version before it runs again. A change does not apply to
-your earlier use. You may stop at any time by uninstalling InfraLens and deleting your copies
+We may change these terms, and will replace them with full terms. A new version ships with the
+version of InfraLens that carries it (`infralens terms` and InfraLens: View Licence Terms show
+it), and its release notes say so; using that version is agreeing to it. A change does not apply
+to your earlier use. You may stop at any time by uninstalling InfraLens and deleting your copies
 (InfraLens: Clear Cache first removes the data it derived from your files). These terms, and your
-licence, end automatically if you breach them, when we end the preview, or when you decline a
-new version. When they end you must stop using InfraLens and delete your copies; results you
+licence, end automatically if you breach them, or when we end the preview. When they end you must stop using InfraLens and delete your copies; results you
 already produced remain yours. Sections 4 to 10 and 12 survive.
 
 12. General

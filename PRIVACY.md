@@ -42,7 +42,7 @@ from your use of InfraLens.
 
 All of this stays on your computer (or the remote machine your editor is connected to). InfraLens
 never sends it anywhere. Uninstalling InfraLens does not remove files outside the editor's storage
-(the Windows cache folder, a workspace cache, the command line's file, agent settings): remove
+(the Windows cache folder, a workspace cache, the command line's file from older versions, agent settings): remove
 those as shown. Some editors retain global storage after uninstall. Clear derived data
 before removal and review any remaining samples, exports, server settings and backup files.
 A backup of a client configuration can contain its credentials. Protect it like the original.
@@ -50,12 +50,12 @@ A backup of a client configuration can contain its credentials. Protect it like 
 | What | Where | How to remove it |
 | --- | --- | --- |
 | Derived data (overview pyramids, point-cloud indexes, parsed surfaces), up to the cache limit (10 GB by default) | Windows: `%LOCALAPPDATA%\InfraLens\cache`; elsewhere: the editor's storage for InfraLens; or a `.infralens-cache/` folder (with a `.gitignore`) in your workspace if you choose; the command line only where `--cache` points | **InfraLens: Clear Cache**, or delete the folder |
-| Your acceptance of the licence (its version only) | The editor's state for InfraLens; for the command line, a `terms-accepted` file in your configuration folder (`%APPDATA%\InfraLens`, `~/Library/Application Support/InfraLens` or `~/.config/infralens`) | Uninstall, or delete the file |
+| An acceptance of the licence kept by versions before 0.3.8 (its version only; nothing reads it now) | The editor's state for InfraLens; for the command line, a `terms-accepted` file in your configuration folder (`%APPDATA%\InfraLens`, `~/Library/Application Support/InfraLens` or `~/.config/infralens`) | Uninstall, or delete the file |
 | Up to 8 recently opened file paths, for the Start view | The editor's state for InfraLens on that computer (a remote window keeps its own list, named by the remote machine); not synced | **Clear Recent Files**, or uninstall |
 | Your choices: agent tools allowed per workspace, extra folders you confirmed, the coordinate systems, units, columns and raster readings you chose for files, notices already shown, which agent guidance files were written | The editor's state and your settings | Change them in InfraLens or in settings; uninstall |
 | The InfraLens log | The editor's Output panel and log folder. File kinds, sizes and timings, the InfraLens, platform and editor versions; names only if you turn on **Log File Names** | Managed by the editor |
 | A licence key, if you enter one (none is needed in the preview) | The editor's secret storage | **InfraLens: Remove Licence** |
-| Agent connections you make with **Connect AI Agents** | An `infralens` entry naming your workspace folders, any extra folders you allowed and the terms version you accepted, in the settings file of each agent you pick; a one-time `.infralens-backup` beside each file; for Claude Code, `skills/infralens/` in its folder (`~/.claude`, or `CLAUDE_CONFIG_DIR`); if you choose guidance, `~/.claude/skills/infralens-qa/SKILL.md` and Windsurf's global rules; a launcher script in the editor's storage | **Remove Agent Guidance** removes the guidance files; delete the entries and the plugin folder yourself; uninstalling removes none of them |
+| Agent connections you make with **Connect AI Agents** | An `infralens` entry naming your workspace folders, and any extra folders you allowed, in the settings file of each agent you pick; a one-time `.infralens-backup` beside each file; for Claude Code, `skills/infralens/` in its folder (`~/.claude`, or `CLAUDE_CONFIG_DIR`); if you choose guidance, `~/.claude/skills/infralens-qa/SKILL.md` and Windsurf's global rules; a launcher script in the editor's storage | **Remove Agent Guidance** removes the guidance files; delete the entries and the plugin folder yourself; uninstalling removes none of them |
 | **Copy MCP Server Configuration** | The same folder paths, on your clipboard | Paste or replace it |
 | The sample site, if you open it | The editor's storage for InfraLens | Remove the sample folder from extension storage if retained |
 | Map documents (`.infralens.json`) and exports | Only where you save them | Delete them |
@@ -66,7 +66,7 @@ uses the system's temporary folder for derived data.
 ## 5. Sign-in (not in the preview)
 
 Paid plans planned for version 1.0 will let you sign in to renew a licence. Before that ships, this
-notice will be updated and InfraLens will ask you to accept new terms. InfraLens will then contact
+notice will be updated, and you will agree to the terms that apply when you start a trial or buy. InfraLens will then contact
 one licence host only to sign in and renew a licence, never with project data, and never if you
 switch sign-in off.
 

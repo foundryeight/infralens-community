@@ -1,4 +1,4 @@
-![InfraLens by FoundryEight — terrain, LiDAR, CAD, GIS](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/infralens-banner.png)
+![InfraLens — terrain, LiDAR, CAD, GIS](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/infralens-banner.png)
 
 # InfraLens by FoundryEight
 
@@ -50,10 +50,12 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.6**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.8**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.
+
+Free use of Pro in preview builds ends at the paid launch. Each preview build carries an end date (this one: 2027-03-31); after it, that build's Pro features ask for a licence and the viewer stays free. Until 1.0, updating to a newer preview build keeps Pro open.
 
 ## Report a problem or ask for something
 
@@ -72,7 +74,7 @@ Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue fo
 | Path | What it is |
 | --- | --- |
 | [LICENSE](LICENSE) | What each part of this repository is licensed under: the InfraLens terms, but for the MIT skills. This repository is not open source |
-| [TERMS.md](TERMS.md) | The InfraLens Interim Preview Terms (the licence InfraLens ships and asks you to accept) |
+| [TERMS.md](TERMS.md) | The InfraLens Interim Preview Terms (the licence InfraLens ships; installing or using it is agreeing) |
 | [PRIVACY.md](PRIVACY.md) | What InfraLens does and does not do with your data |
 | [SUPPORT.md](SUPPORT.md) | How to get help |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in recent releases |

@@ -1,8 +1,34 @@
 # InfraLens changelog
 
-What changed in the last 4 releases. Every release's notes are also on the extension's
+What changed in the last 5 releases. Every release's notes are also on the extension's
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
+
+## 0.3.8
+
+- Nothing asks you to accept terms any more: installing or using InfraLens is agreeing. The
+  terms are one click away under Licence Terms in the Start view.
+- AI agents in VS Code Chat find InfraLens's tools at once, with no setup and no server to start
+  by hand. A setting turns this off.
+- Connect AI Agents is one short screen, and ends with one line saying which apps to restart.
+  The connection status is a short list of the apps you have.
+- HEC-RAS snapshots draw the result you ask for (for example maximum depth).
+- Cut/fill volumes are no longer inflated when the two rasters' overviews were built differently.
+- LZW-compressed TIFFs with one row per strip open; dense dissolved shapefiles open in seconds.
+- Civil 3D .mms and other held formats say what to export.
+- Point-cloud noise no longer hides the ground in snapshots; larger KML and KMZ files open.
+
+## 0.3.7
+
+- Free use of Pro in preview builds ends at the paid launch. Each preview build shows its end
+  date (this one: 2027-03-31) in the status bar tooltip and See Plans; after it, the viewer stays
+  free and updating to a newer preview build keeps Pro open until 1.0.
+- Previews you can switch on: ArcGIS Pro layer, map and layout files list their layers and draw
+  local data with saved styles (`arcgis-docs`), and JPEG 2000 images list their size, bands, tiles
+  and resolution levels (`jpeg2000`).
+- A point cloud index interrupted by a full disk or a crash is rebuilt instead of used.
+- Stricter limits on damaged or hostile GeoJSON, HEC-RAS (HDF5) and MCP requests, and database
+  passwords go only over verified TLS.
 
 ## 0.3.6
 
@@ -42,8 +68,3 @@ certifies nothing.
 - More reliable reading of depth surfaces, cut-short LandXML and LAS files, ZIP archives and PDF
   plan comparisons. Reopen as Text works for every text format InfraLens opens.
 - File search lists fewer false matches.
-
-## 0.3.3
-
-- First public preview: open, inspect, query and compare CAD, GIS, terrain, LiDAR, hydraulic and
-  plan-set files in your editor, offline, with 25 tools for AI agents.

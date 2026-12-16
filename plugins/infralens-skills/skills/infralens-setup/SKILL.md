@@ -26,8 +26,8 @@ InfraLens runs in VS Code and editors built on it (Cursor, Windsurf, Antigravity
   `code --install-extension foundryeight.infralens`
 - Check that the publisher is **Foundry Eight**.
 
-The user accepts the InfraLens terms the first time the extension starts. Do not accept them on
-the user's behalf.
+Installing InfraLens is agreeing to its terms; nothing asks the user to accept them. Point the user
+to the terms (InfraLens: View Licence Terms) if they ask.
 
 ## 3. Connect Claude Code
 
