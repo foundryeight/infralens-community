@@ -1,7 +1,7 @@
 # InfraLens in AI agent apps
 
 InfraLens's tools work in AI agent apps without VS Code. Each app below runs the same InfraLens
-0.3.8 on your computer, offline: it reads only the folder you choose, writes nothing in it and
+0.3.9 on your computer, offline: it reads only the folder you choose, writes nothing in it and
 sends your files nowhere.
 
 By installing or using InfraLens you agree to its terms ([TERMS.md](../TERMS.md)). Nothing needs
@@ -42,7 +42,7 @@ empty for Free). Change it later with `gemini extensions config infralens`.
 
 ## Claude Desktop and other apps that install MCP bundles
 
-Download `infralens-0.3.8.mcpb` from the
+Download `infralens-0.3.9.mcpb` from the
 [releases](https://github.com/foundryeight/infralens-community/releases) and open it, or add it in
 Claude Desktop under Settings, Extensions. Choose your project folders and, if you have one, add
 your licence key.

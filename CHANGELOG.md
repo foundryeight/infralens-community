@@ -4,6 +4,15 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.9
+
+- Large LAS point clouds index several times faster: a 50-million-point file now builds its
+  index in about 5 seconds on a 4-core test machine (about 20 seconds in 0.3.8).
+- Previews you can switch on: ArcGIS Pro projects (.aprx) list their maps and open one, saved
+  raster styles and label classes are shown, and packages say what to export instead
+  (`arcgis-docs`); small JPEG 2000 images can be viewed as an image or terrain with their
+  embedded map grid (`jpeg2000`); point clouds list what their headers declare (`pointcloud`).
+
 ## 0.3.8
 
 - Nothing asks you to accept terms any more: installing or using InfraLens is agreeing. The
@@ -57,14 +66,3 @@ certifies nothing.
 - HEC-RAS results in US units on a metric map are no longer taken as metres; volumes and cut/fill
   refuse depth and velocity surfaces everywhere; closed alignments include their last segment.
 - Safer path handling and diagnostics, and AI agent connections on Windows drives in any case.
-
-## 0.3.4
-
-- New licence: the InfraLens Interim Preview Terms. Free use of the preview at home or at work.
-  InfraLens asks you to accept them once after updating.
-- Report problems and request features at the public InfraLens community repository. The
-  support, privacy and security links and the screenshots work again.
-- Pro's planned price is shown in See Plans. Nothing is sold during the preview.
-- More reliable reading of depth surfaces, cut-short LandXML and LAS files, ZIP archives and PDF
-  plan comparisons. Reopen as Text works for every text format InfraLens opens.
-- File search lists fewer false matches.
