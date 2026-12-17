@@ -77,8 +77,9 @@ c. Results are preliminary QA estimates. Volumes, cut and fill, takeoffs, pondin
 
 7. AI agents
 
-InfraLens's agent tools are off until you allow them in a workspace or connect an agent yourself.
-The answers InfraLens gives an agent may include file and layer names, coordinates, attribute
+In a trusted workspace, InfraLens's agent tools are available to the AI agents in your editor, and
+the editor asks you before an agent runs one. You can turn them off for a workspace, or for every
+workspace. Agents outside the editor can use them only after you connect one yourself. The answers InfraLens gives an agent may include file and layer names, coordinates, attribute
 values and pictures of your data, and the agent may send them to its provider. What an agent and
 its provider do with those answers is governed by your agreements with them, not by these terms.
 You decide which agents may read which folders.

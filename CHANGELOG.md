@@ -4,6 +4,18 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.10
+
+- Very large images without overviews (such as drone orthomosaics) now show at once: first their
+  outline, then the whole image from a quick preview, sharpening as InfraLens builds overviews
+  in the background on every core. They are kept in InfraLens's cache, never in your file, so
+  the next open is instant. If they are large, you are asked once the preview is on screen.
+- Panning a large stripped TIFF at full detail is several times faster.
+- A DXF drawing is no longer sometimes left open after it is read, which could stop other
+  programs from saving over it.
+- The terms now say plainly that the agent tools are on in a trusted workspace, and how to turn
+  them off.
+
 ## 0.3.9
 
 - Large LAS point clouds index several times faster: a 50-million-point file now builds its
@@ -53,16 +65,3 @@ certifies nothing.
 - Opening a large shapefile, GeoJSON or other vector file no longer holds up the editor.
 - InfraLens may ask once, after real use, whether you would rate it. It sends nothing, and a
   setting turns it off.
-
-## 0.3.5
-
-- PDF, CSV, XML, OBJ, NetCDF, INP and SLD files open in your editor's own viewer again; choose
-  Open in InfraLens or Open With for plan sets, survey tables, LandXML, meshes and grids. Other
-  engineering formats still open in InfraLens.
-- A snapshot of a large GeoTIFF without overviews answers in seconds instead of waiting for its
-  zoomed-out levels.
-- Large polygon shapefiles and Excel workbooks with hundreds of thousands of rows open without
-  freezing or failing.
-- HEC-RAS results in US units on a metric map are no longer taken as metres; volumes and cut/fill
-  refuse depth and velocity surfaces everywhere; closed alignments include their last segment.
-- Safer path handling and diagnostics, and AI agent connections on Windows drives in any case.

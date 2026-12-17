@@ -25,8 +25,9 @@ from your use of InfraLens.
 - **The editor and the extension stores.** VS Code, Cursor, Windsurf, Antigravity and other
   editors, the Visual Studio Marketplace and Open VSX may collect data under their own privacy
   policies, for example when you install or update an extension. That is between you and them.
-- **AI agents you connect.** InfraLens's agent tools are off until you allow them in a workspace or
-  connect an agent yourself. Its answers can contain file and layer names, coordinates, attribute
+- **AI agents.** In a trusted workspace, InfraLens's agent tools are available to the AI agents in
+  your editor, and the editor asks you before an agent runs one. Agents outside the editor can use
+  them only after you connect one yourself. Its answers can contain file and layer names, coordinates, attribute
   values and pictures of your data. The agent may send them to its model provider. That is governed
   by the agent's and the provider's terms, not by us. **InfraLens: Agent Tools in This Workspace**
   turns off editor tools. Stop separate MCP processes and remove their client entries

@@ -7,11 +7,19 @@ across your entire stack. Built for engineers and their AI agents. Read-only. Of
 machine.
 
 InfraLens is an extension for VS Code and editors built on it (Cursor, Windsurf, Antigravity), with
-an MCP server for AI agents. It reads DWG, DXF, File Geodatabase, GeoTIFF, LandXML, LAS/LAZ,
-HEC-RAS, PDF plan sets, GeoPackage, GeoParquet, Shapefile and more.
+an MCP server for AI agents. It reads DWG, DXF, GeoJSON, Shapefile, KML, GeoTIFF, LAS/LAZ, File Geodatabase,
+GeoPackage, GeoParquet, LandXML, IFC, HEC-RAS, PDF plan sets and more.
 
 This is the public home of InfraLens: issues and requests, screenshots, agent skills, and the terms
 and privacy notice. **The source code is not here and is not public.**
+
+![A DWG drawing with its layers, line counts and lengths](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/7-dwg-drawing-layers.png)
+
+![Shapefile parcels, roads and borings over a terrain, with the attribute table open](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/8-gis-shapefile-attributes.png)
+
+![A GeoTIFF terrain with elevation colours, contours and the elevation under the cursor](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/9-geotiff-dem-contours.png)
+
+![An AI agent asks InfraLens over MCP for a cut and fill volume and a snapshot](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/10-agent-mcp-volume-snapshot.png)
 
 ![Three million LiDAR points over a terrain, in 3D with eye-dome lighting](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/5-lidar-3-million-points.png)
 
@@ -22,6 +30,7 @@ and privacy notice. **The source code is not here and is not public.**
 ## Get it
 
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=foundryeight.infralens)
+- [Open VSX](https://open-vsx.org/extension/foundryeight/infralens), for Cursor, Windsurf and Antigravity
 - In the editor: Extensions, search **InfraLens**.
 - Guides, docs and pricing: [foundryeight.com/infralens](https://www.foundryeight.com/infralens/?utm_source=github&utm_medium=listing&utm_campaign=infralens)
 
@@ -50,7 +59,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.9**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.10**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.
@@ -83,7 +92,7 @@ Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue fo
 | [agent-rules/](agent-rules/) | Short rules file for agents that read rules (Windsurf, Cursor, Gemini CLI) |
 | [docs/](docs/) | Setting up InfraLens in AI agent apps |
 | [server/](server/), [plugin.json](plugin.json), [mcp_config.json](mcp_config.json), [gemini-extension.json](gemini-extension.json) | The InfraLens server for agent apps (compiled, not source; under the InfraLens terms in server/LICENSE) and what Antigravity and Gemini CLI read to run it |
-| [media/](media/) | Screenshots, all of synthetic data |
+| [media/](media/) | Screenshots of synthetic data, and of the public sample drawing of ACadSharp (MIT) |
 
 ## More pictures
 
@@ -95,8 +104,8 @@ Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue fo
 
 ![LiDAR points above terrain in 3D](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/4-3d-terrain-lidar.png)
 
-Every picture here is of synthetic data that InfraLens's own scripts generate. No real project is
-shown.
+Every picture here is of synthetic data that InfraLens's own scripts generate, or of the public
+sample drawing of the ACadSharp project (MIT licence). No real project is shown.
 
 InfraLens is not affiliated with, sponsored or endorsed by the owners of the file formats or software
 it reads. "InfraLens" and "FoundryEight" are trademarks of Foundry Eight LLC.
