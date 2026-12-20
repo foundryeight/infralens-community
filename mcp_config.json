@@ -17,7 +17,7 @@
         {
           "name": "INFRALENS_FOLDER",
           "title": "Project folder",
-          "description": "The full path of the folder InfraLens may read. It reads nothing outside it and writes nothing in it."
+          "description": "The full path of your primary project folder (used for relative paths; InfraLens reads local files read-only, refuses credential and system files, and writes nothing in them)."
         },
         {
           "name": "INFRALENS_LICENCE",

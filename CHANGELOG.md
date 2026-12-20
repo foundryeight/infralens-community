@@ -4,6 +4,27 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.11
+
+- InfraLens reads any file you open, and any local file your agent asks for, with no list of
+  allowed folders to keep up. It stays read-only and local, and it never reads credential,
+  browser-profile or system files.
+- Settings and updates reach your connected agents at once: no running Connect again, no
+  restarting the server in your agent app.
+- "Ask before writing" now always uses your own setting, and says which limit it used when it asks.
+- The editor and your agents share one cache for the same file, however its path is spelled.
+- IFC models answer quantity takeoffs in one call, and PDF plan sets can be queried as sheets, text
+  and schedules.
+- Large LiDAR clouds and COPC files open faster and use less memory; large smooth polygons fill
+  in milliseconds.
+- DWGs reopen from the cache after a restart, and the viewer gains right-click menus and zoom to layer.
+- Claude Code users can install InfraLens, server included, as one plugin, and it is listed once.
+- DXF, GeoJSON and KML links from an agent chat open in the InfraLens viewer instead of as text.
+- Large DXF drawings can no longer use unbounded memory; anything left out is reported.
+- InfraLens now counts installs: once per install, and only while your editor's telemetry is on, it
+  sends one anonymous request with its version and the kind of editor. Never your files, paths or
+  names. Turn it off with the `infralens.countInstall` setting.
+
 ## 0.3.10
 
 - Very large images without overviews (such as drone orthomosaics) now show at once: first their
@@ -50,18 +71,3 @@ certifies nothing.
 - A point cloud index interrupted by a full disk or a crash is rebuilt instead of used.
 - Stricter limits on damaged or hostile GeoJSON, HEC-RAS (HDF5) and MCP requests, and database
   passwords go only over verified TLS.
-
-## 0.3.6
-
-- Use InfraLens from Claude Desktop, Antigravity, Gemini CLI, Codex and Claude Code without VS
-  Code: a standalone MCP bundle and app plugins, released with every version.
-- Connected AI agents keep working after an update: no need to run Connect AI Agents again, and no
-  restart after accepting the terms. The terms are asked again only if they change materially.
-- Navisworks, DGN and zipped IFC files say what to export when opened.
-- Team licence keys show your seat, or that a key is shared by the team.
-- Faster cut/fill volumes, and large GeoTIFFs open faster.
-- IFC models draw more shapes, and IFC files up to 128 MiB open.
-- DWG files up to 256 MB open directly.
-- Opening a large shapefile, GeoJSON or other vector file no longer holds up the editor.
-- InfraLens may ask once, after real use, whether you would rate it. It sends nothing, and a
-  setting turns it off.

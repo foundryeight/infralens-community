@@ -8,7 +8,8 @@ machine.
 
 InfraLens is an extension for VS Code and editors built on it (Cursor, Windsurf, Antigravity), with
 an MCP server for AI agents. It reads DWG, DXF, GeoJSON, Shapefile, KML, GeoTIFF, LAS/LAZ, File Geodatabase,
-GeoPackage, GeoParquet, LandXML, IFC, HEC-RAS, PDF plan sets and more.
+GeoPackage, GeoParquet, LandXML, IFC, HEC-RAS, PDF plan sets and more. InfraLens reads any local file
+you or your agent open, read-only; never credential or system files; sends none of your files anywhere.
 
 This is the public home of InfraLens: issues and requests, screenshots, agent skills, and the terms
 and privacy notice. **The source code is not here and is not public.**
@@ -34,22 +35,37 @@ and privacy notice. **The source code is not here and is not public.**
 - In the editor: Extensions, search **InfraLens**.
 - Guides, docs and pricing: [foundryeight.com/infralens](https://www.foundryeight.com/infralens/?utm_source=github&utm_medium=listing&utm_campaign=infralens)
 
+### Connect an AI agent
+
+Use one InfraLens connection per app. If yours already works, keep it: running servers pick up
+editor updates and setting changes live, with no reconnecting or restart. Installation and connection
+are free. Leave the optional Pro key blank for Free.
+
+**From your editor** — Open a local project folder and run **InfraLens: Connect AI Agents…**
+in the Command Palette. Choose your app and confirm. For Claude Code,
+start a new session once after first connecting. For the Claude app, finish installing in the app.
+
+**Claude app without an editor** — Download and open
+[`infralens-0.3.11.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.11/infralens-0.3.11.mcpb).
+Choose your project folder in the app and finish the installation.
+
 ### Claude Code
 
-This repository is also a Claude Code plugin marketplace with InfraLens skills:
+**Without an editor**, open your project in Claude Code and run these commands in order.
+The plugin includes the MCP server. It needs Node.js 20 or later on your PATH.
 
-```
+```text
 /plugin marketplace add foundryeight/infralens-community
-/plugin install infralens-skills@foundryeight
+/plugin install infralens@foundryeight
 ```
 
-The skills teach Claude Code when to use InfraLens and how to set it up. The tools themselves come
-from the extension: install it, then run **InfraLens: Connect AI Agents…** in the editor.
+Start a new session and ask Claude to run `infralens_status` to check the project folder.
+The separate [InfraLens Skills](plugins/infralens-skills/README.md) plugin offers guidance only.
 
-### Antigravity, Gemini CLI, Claude Desktop and Codex
+### Antigravity, Gemini CLI and Codex
 
-This repository is also an Antigravity plugin and a Gemini CLI extension, and each release has an
-MCP bundle for Claude Desktop. Install steps for each, and for Codex: [docs/agent-apps.md](docs/agent-apps.md).
+For help switching connections or setting up other apps, see the
+[agent setup guide](docs/agent-apps.md). You can also install directly in Antigravity or Gemini CLI.
 
 ```
 agy plugin install https://github.com/foundryeight/infralens-community
@@ -59,7 +75,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.10**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.11**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.
@@ -88,7 +104,7 @@ Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue fo
 | [SUPPORT.md](SUPPORT.md) | How to get help |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in recent releases |
 | [skills/](skills/) | Agent skill for QA with InfraLens (Claude Code and other agents that read SKILL.md) |
-| [plugins/](plugins/) and [.claude-plugin/](.claude-plugin/) | The Claude Code plugin marketplace: the same skill plus a setup skill |
+| [plugins/](plugins/) and [.claude-plugin/](.claude-plugin/) | The Claude Code marketplace with [InfraLens and its server](plugins/infralens/README.md) under the InfraLens terms and a separate MIT skills plugin |
 | [agent-rules/](agent-rules/) | Short rules file for agents that read rules (Windsurf, Cursor, Gemini CLI) |
 | [docs/](docs/) | Setting up InfraLens in AI agent apps |
 | [server/](server/), [plugin.json](plugin.json), [mcp_config.json](mcp_config.json), [gemini-extension.json](gemini-extension.json) | The InfraLens server for agent apps (compiled, not source; under the InfraLens terms in server/LICENSE) and what Antigravity and Gemini CLI read to run it |

@@ -66,7 +66,8 @@ these terms.
 
 a. Your files stay yours and stay on your machine. InfraLens reads the files you open or name. It
    does not send your project files, their contents, names, paths or coordinates to us or to
-   anyone. This preview makes no network request at all and collects no telemetry.
+   anyone. Its only network request is the anonymous install count the privacy notice describes,
+   sent once and only while your editor's telemetry is on; it collects no other telemetry.
 b. We claim no rights in your files or in the figures, tables, reports, exports and other results
    you produce with InfraLens.
 c. Results are preliminary QA estimates. Volumes, cut and fill, takeoffs, ponding, sections,

@@ -1,23 +1,32 @@
 # InfraLens privacy notice (preview)
 
-Version 1, 14 December 2026. From Foundry Eight LLC, the publisher of InfraLens. This notice
+Version 2, 19 December 2026. From Foundry Eight LLC, the publisher of InfraLens. This notice
 describes what the InfraLens preview does; it is not part of the licence ([TERMS.md](TERMS.md)).
 
 ## 1. In short
 
-**During the preview, InfraLens sends nothing to us or to anyone.** It makes no network request,
-collects no telemetry or usage statistics, and has no account. InfraLens never sends your project files,
-their contents, names, paths or coordinates anywhere; an AI agent you connect reads what InfraLens
+**During the preview, InfraLens reads any local file you or your agent open, read-only; never credential or system files; sends none of your files anywhere.** Its only network request is one
+anonymous install count, sent once and only while your editor's telemetry is on (section 2). It has
+no account. InfraLens never sends your project files, their contents, names, paths or coordinates anywhere; an AI agent you connect reads what InfraLens
 answers or writes for it (section 3). We therefore hold no personal data about you
 from your use of InfraLens.
 
-## 2. What InfraLens does not do
+## 2. What InfraLens sends, and what it does not do
 
-- It contains no telemetry, analytics or crash reporting, and does not use the editor's telemetry
-  service.
-- It makes no network request. This is checked before every release by automated scans of the
-  shipped code; the viewer's content security policy blocks connections; and the command line and
-  its background workers switch network access off before they start.
+- **One install count.** About a minute after the InfraLens extension first starts, and only while
+  your editor's telemetry is on (`telemetry.telemetryLevel` set to `all`), it sends one request to
+  foundryeight.com saying that an install of this InfraLens version started, and in which kind of
+  editor: VS Code, Cursor, Windsurf, Antigravity, VSCodium, Code - OSS or other. It carries no file,
+  path, name, workspace, machine, user or install identifier. It is sent once per install (tried
+  at most three times) and never again. Like any web request it reaches us from your IP address; we
+  keep only the count, by day, version and editor, and do not store IP addresses with it. Turn it
+  off with the `infralens.countInstall` setting, or by turning your editor's telemetry off. The
+  command line and the MCP server never send it.
+- It contains no other telemetry, analytics or crash reporting.
+- It makes no other network request. This is checked before every release by automated scans of
+  the shipped code, which allow that one request, from one small part of the extension, to one
+  address, and nothing else; the viewer's content security policy blocks connections; and the
+  command line and its background workers switch network access off before they start.
 - It does not upload, sync or back up your files anywhere.
 
 ## 3. Others you may share data with
@@ -27,7 +36,10 @@ from your use of InfraLens.
   policies, for example when you install or update an extension. That is between you and them.
 - **AI agents.** In a trusted workspace, InfraLens's agent tools are available to the AI agents in
   your editor, and the editor asks you before an agent runs one. Agents outside the editor can use
-  them only after you connect one yourself. Its answers can contain file and layer names, coordinates, attribute
+  them only after you connect one yourself. By default, InfraLens reads any local file your agent
+  names, read-only, and refuses credential, browser-profile, agent-configuration and system files;
+  setting `infralens.agentFileAccess` to `listedFoldersOnly` in your user settings confines tools to
+  your open workspace folders and `infralens.extraAllowedRoots`. Its answers can contain file and layer names, coordinates, attribute
   values and pictures of your data. The agent may send them to its model provider. That is governed
   by the agent's and the provider's terms, not by us. **InfraLens: Agent Tools in This Workspace**
   turns off editor tools. Stop separate MCP processes and remove their client entries
@@ -53,11 +65,11 @@ A backup of a client configuration can contain its credentials. Protect it like 
 | Derived data (overview pyramids, point-cloud indexes, parsed surfaces), up to the cache limit (10 GB by default) | Windows: `%LOCALAPPDATA%\InfraLens\cache`; elsewhere: the editor's storage for InfraLens; or a `.infralens-cache/` folder (with a `.gitignore`) in your workspace if you choose; the command line only where `--cache` points | **InfraLens: Clear Cache**, or delete the folder |
 | An acceptance of the licence kept by versions before 0.3.8 (its version only; nothing reads it now) | The editor's state for InfraLens; for the command line, a `terms-accepted` file in your configuration folder (`%APPDATA%\InfraLens`, `~/Library/Application Support/InfraLens` or `~/.config/infralens`) | Uninstall, or delete the file |
 | Up to 8 recently opened file paths, for the Start view | The editor's state for InfraLens on that computer (a remote window keeps its own list, named by the remote machine); not synced | **Clear Recent Files**, or uninstall |
-| Your choices: agent tools allowed per workspace, extra folders you confirmed, the coordinate systems, units, columns and raster readings you chose for files, notices already shown, which agent guidance files were written | The editor's state and your settings | Change them in InfraLens or in settings; uninstall |
+| Your choices: agent tools allowed per workspace, file-access mode (`anyLocalFile` or `listedFoldersOnly`), optional listed folders, the coordinate systems, units, columns and raster readings you chose for files, notices already shown, which agent guidance files were written | The editor's state, `infralens-state.json` in the editor's storage for InfraLens, and your settings | Change them in InfraLens or in settings; uninstall |
 | The InfraLens log | The editor's Output panel and log folder. File kinds, sizes and timings, the InfraLens, platform and editor versions; names only if you turn on **Log File Names** | Managed by the editor |
 | A licence key, if you enter one (none is needed in the preview) | The editor's secret storage | **InfraLens: Remove Licence** |
-| Agent connections you make with **Connect AI Agents** | An `infralens` entry naming your workspace folders, and any extra folders you allowed, in the settings file of each agent you pick; a one-time `.infralens-backup` beside each file; for Claude Code, `skills/infralens/` in its folder (`~/.claude`, or `CLAUDE_CONFIG_DIR`); if you choose guidance, `~/.claude/skills/infralens-qa/SKILL.md` and Windsurf's global rules; a launcher script in the editor's storage | **Remove Agent Guidance** removes the guidance files; delete the entries and the plugin folder yourself; uninstalling removes none of them |
-| **Copy MCP Server Configuration** | The same folder paths, on your clipboard | Paste or replace it |
+| Agent connections you make with **Connect AI Agents** | An `infralens` entry naming the editor's runtime, the launcher script and your primary workspace folder (for relative paths) in the settings file of each agent you pick; a one-time `.infralens-backup` beside each file; for Claude Code, `skills/infralens/` in its folder (`~/.claude`, or `CLAUDE_CONFIG_DIR`); if you choose guidance, `~/.claude/skills/infralens-qa/SKILL.md` and Windsurf's global rules; the supervising launcher script and `infralens-state.json` in the editor's storage | **Remove Agent Guidance** removes the guidance files; **Disconnect AI Agents** or manual deletion removes the entries and the plugin folder; uninstalling removes none of them |
+| **Copy MCP Server Configuration** | The launcher command and primary workspace folder path, on your clipboard | Paste or replace it |
 | The sample site, if you open it | The editor's storage for InfraLens | Remove the sample folder from extension storage if retained |
 | Map documents (`.infralens.json`) and exports | Only where you save them | Delete them |
 

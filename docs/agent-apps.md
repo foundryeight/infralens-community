@@ -1,18 +1,68 @@
 # InfraLens in AI agent apps
 
-InfraLens's tools work in AI agent apps without VS Code. Each app below runs the same InfraLens
-0.3.10 on your computer, offline: it reads only the folder you choose, writes nothing in it and
-sends your files nowhere.
+Choose one connection per app. Existing connections keep working through editor updates and pick up
+new versions and setting changes live, with no reconnecting or server restart.
+InfraLens 0.3.11 runs offline on your computer: it reads any local file you or your agent open,
+read-only; never credential or system files; sends none of your files anywhere, and leaves your files unchanged.
+Set `infralens.agentFileAccess` to `listedFoldersOnly` in your editor's user settings if you prefer
+to confine tools to your workspace folders and `infralens.extraAllowedRoots`. Your agent can send tool
+answers to its AI provider.
 
-By installing or using InfraLens you agree to its terms ([TERMS.md](../TERMS.md)). Nothing needs
-to be accepted. Each app asks only:
+Installing or using InfraLens means you agree to the [terms](../TERMS.md). There is no separate
+terms prompt. Installation and connection are free. The optional Pro key unlocks
+[InfraLens Pro](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
+Enter it in the app's settings and keep it out of chat.
 
-- **A licence key, optional.** The tools on InfraLens Free work without one. With
-  [InfraLens Pro](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens),
-  put your key in the same settings. It is checked on your computer and never sent anywhere.
+## From your editor
 
-When an agent asks for a Pro tool on Free, InfraLens answers that it is part of Pro, where the key
-goes in that app, and a link to the plans.
+1. Install InfraLens in VS Code, Cursor, Windsurf or Antigravity. Open your local project folder.
+2. Run **InfraLens: Connect AI Agents…** in the Command Palette. Choose the app and confirm (a
+   one-time step per app).
+3. Follow the message for that app. Run **InfraLens: Check AI Agent Connections** to check
+   editor connections later.
+
+For **Claude Code**, Connect adds a personal plugin. Start a new session and check `/mcp`.
+If Claude Code also has an older InfraLens entry in its own settings, Connect removes that
+older entry automatically (keeping a backup beside the file) and asks you to restart Claude
+Code. If a workspace `.mcp.json` also holds an InfraLens duplicate, Connect opens it unsaved
+with the change so you can review it first (a workspace file may be shared with your team).
+Any custom server you set up for another purpose is left alone.
+
+## Claude app
+
+Choose **Claude Desktop** or **Claude Desktop (Microsoft Store)** in Connect. If the app
+is missing from the list, open it once and try again. Connect opens the local installer
+included with your version of InfraLens.
+Without an editor, download and open
+[`infralens-0.3.11.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.11/infralens-0.3.11.mcpb).
+The Claude app supplies Node.js. Choose your folders, leave the key blank for Free and finish
+installing in the app. Manage the bundle in the app's extension settings.
+
+If you're switching from an older editor connection, use Connect to start the switch. Ask
+Claude to list the tools, then run **InfraLens: Check AI Agent Connections** in the editor.
+InfraLens removes only its own unchanged settings entry once it can confirm the new server
+answered. Cancelling the installer keeps the previous connection.
+
+If Connect reports that it used the settings file, quit the Claude app fully and reopen it.
+Keep the editor and extension installed for that connection.
+
+## Claude Code without an editor
+
+The [InfraLens plugin](../plugins/infralens/README.md) includes the MCP server. If you already
+connect Claude Code through the editor, keep that connection or use **InfraLens: Disconnect AI Agents**
+to remove it before switching. The separate [MIT skills plugin](../plugins/infralens-skills/README.md)
+provides guidance only.
+
+If `node` is missing, install [Node.js](https://nodejs.org) 20 or later on your PATH so Claude Code can start the server.
+Open your project in Claude Code and run both commands in order.
+
+```text
+/plugin marketplace add foundryeight/infralens-community
+/plugin install infralens@foundryeight
+```
+
+Start a new session. Ask Claude to run `infralens_status` and check that InfraLens can read
+the current project. Leave the licence key blank for Free or add it in the plugin settings.
 
 ## Antigravity
 
@@ -26,7 +76,7 @@ Antigravity then asks for two settings:
 
 | Setting | What to enter |
 | --- | --- |
-| Project folder | The full path of the folder InfraLens may read |
+| Project folder | The full path of your primary project folder (for relative paths) |
 | InfraLens Pro licence key | Your key, or `none` |
 
 The plugin also adds the InfraLens QA skill.
@@ -39,15 +89,6 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 
 InfraLens reads the workspace you start Gemini CLI in. The install asks for a licence key (leave it
 empty for Free). Change it later with `gemini extensions config infralens`.
-
-## Claude Desktop and other apps that install MCP bundles
-
-Download `infralens-0.3.10.mcpb` from the
-[releases](https://github.com/foundryeight/infralens-community/releases) and open it, or add it in
-Claude Desktop under Settings, Extensions. Choose your project folders and, if you have one, add
-your licence key.
-
-For Claude Code, see the plugin in the [README](../README.md#claude-code).
 
 ## Codex (and any app configured by hand)
 

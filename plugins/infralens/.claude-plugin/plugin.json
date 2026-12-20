@@ -1,0 +1,20 @@
+{
+  "name": "infralens",
+  "version": "0.3.11",
+  "description": "Read CAD, GIS, terrain and LiDAR files in this project offline. Includes the InfraLens MCP server.",
+  "author": {
+    "name": "Foundry Eight LLC"
+  },
+  "homepage": "https://www.foundryeight.com/infralens/",
+  "repository": "https://github.com/foundryeight/infralens-community",
+  "license": "SEE LICENSE IN LICENSE",
+  "userConfig": {
+    "licence_key": {
+      "type": "string",
+      "title": "InfraLens Pro licence key",
+      "description": "Optional. Leave blank for Free. InfraLens checks the key on this computer.",
+      "required": false,
+      "sensitive": true
+    }
+  }
+}

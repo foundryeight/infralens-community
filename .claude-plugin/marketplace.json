@@ -1,7 +1,7 @@
 {
   "name": "foundryeight",
   "owner": { "name": "Foundry Eight" },
-  "description": "Agent skills for InfraLens, the offline inspector for CAD, GIS, terrain, LiDAR and HEC-RAS files.",
+  "description": "Agent tools and skills for InfraLens, the offline inspector for CAD, GIS, terrain, LiDAR and HEC-RAS files.",
   "plugins": [
     {
       "name": "infralens-skills",
@@ -9,6 +9,14 @@
       "description": "Skills that teach Claude Code to use InfraLens for DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, shapefile, File Geodatabase, HEC-RAS and PDF plan sets, and to set InfraLens up when it is missing.",
       "category": "engineering",
       "tags": ["gis", "cad", "lidar", "terrain", "dwg", "geotiff", "hec-ras", "mcp", "civil-engineering", "surveying"],
+      "homepage": "https://www.foundryeight.com/infralens/"
+    },
+    {
+      "name": "infralens",
+      "source": "./plugins/infralens",
+      "description": "Read CAD, GIS, terrain and LiDAR files offline in Claude Code. Includes the InfraLens MCP server and setup help.",
+      "category": "engineering",
+      "tags": ["gis", "cad", "lidar", "terrain", "dwg", "mcp"],
       "homepage": "https://www.foundryeight.com/infralens/"
     }
   ]

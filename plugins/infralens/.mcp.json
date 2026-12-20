@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "infralens": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/index.cjs",
+        "mcp",
+        "--no-cache",
+        "--roots",
+        "${CLAUDE_PROJECT_DIR}"
+      ],
+      "env": {
+        "INFRALENS_MCP_FROM": "bundle",
+        "INFRALENS_CLAUDE_PLUGIN": "1",
+        "INFRALENS_LICENCE": "${user_config.licence_key}",
+        "INFRALENS_EXTRA_ROOTS": ""
+      }
+    }
+  }
+}
