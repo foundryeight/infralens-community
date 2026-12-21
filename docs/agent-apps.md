@@ -2,7 +2,7 @@
 
 Choose one connection per app. Existing connections keep working through editor updates and pick up
 new versions and setting changes live, with no reconnecting or server restart.
-InfraLens 0.3.11 runs offline on your computer: it reads any local file you or your agent open,
+InfraLens 0.3.12 runs offline on your computer: it reads any local file you or your agent open,
 read-only; never credential or system files; sends none of your files anywhere, and leaves your files unchanged.
 Set `infralens.agentFileAccess` to `listedFoldersOnly` in your editor's user settings if you prefer
 to confine tools to your workspace folders and `infralens.extraAllowedRoots`. Your agent can send tool
@@ -34,7 +34,7 @@ Choose **Claude Desktop** or **Claude Desktop (Microsoft Store)** in Connect. If
 is missing from the list, open it once and try again. Connect opens the local installer
 included with your version of InfraLens.
 Without an editor, download and open
-[`infralens-0.3.11.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.11/infralens-0.3.11.mcpb).
+[`infralens-0.3.12.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.12/infralens-0.3.12.mcpb).
 The Claude app supplies Node.js. Choose your folders, leave the key blank for Free and finish
 installing in the app. Manage the bundle in the app's extension settings.
 

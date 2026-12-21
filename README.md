@@ -7,16 +7,24 @@ across your entire stack. Built for engineers and their AI agents. Read-only. Of
 machine.
 
 InfraLens is an extension for VS Code and editors built on it (Cursor, Windsurf, Antigravity), with
-an MCP server for AI agents. It reads DWG, DXF, GeoJSON, Shapefile, KML, GeoTIFF, LAS/LAZ, File Geodatabase,
+an MCP server for AI agents. It reads GeoJSON, Shapefile, KML, DWG, DXF, GeoTIFF, LAS/LAZ, File Geodatabase,
 GeoPackage, GeoParquet, LandXML, IFC, HEC-RAS, PDF plan sets and more. InfraLens reads any local file
 you or your agent open, read-only; never credential or system files; sends none of your files anywhere.
 
 This is the public home of InfraLens: issues and requests, screenshots, agent skills, and the terms
 and privacy notice. **The source code is not here and is not public.**
 
-![A DWG drawing with its layers, line counts and lengths](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/7-dwg-drawing-layers.png)
+## Open these files
+
+- **GeoJSON, Shapefile, KML/KMZ and GeoPackage** — an offline GeoJSON viewer, Shapefile viewer and KML viewer showing map layers, geometry and attribute tables.
+- **DWG and DXF** — a CAD and DXF viewer with layers, line counts and lengths, over terrain, without AutoCAD.
+- **GeoTIFF and DEMs** — elevation colours, hillshade, labelled contours and the elevation under the cursor.
+- **LiDAR (LAS, LAZ, COPC)** — millions of points in 2D and 3D, coloured by class, elevation, intensity or RGB.
+- **LandXML, File Geodatabase (`.gdb`), IFC, HEC-RAS and PDF plan sets** — compare surfaces in cross-sections, browse `.gdb` layers, inspect IFC properties, play back water levels or connect AI agents over **MCP**.
 
 ![Shapefile parcels, roads and borings over a terrain, with the attribute table open](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/8-gis-shapefile-attributes.png)
+
+![A DWG drawing with its layers, line counts and lengths](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/7-dwg-drawing-layers.png)
 
 ![A GeoTIFF terrain with elevation colours, contours and the elevation under the cursor](https://raw.githubusercontent.com/foundryeight/infralens-community/main/media/9-geotiff-dem-contours.png)
 
@@ -46,7 +54,7 @@ in the Command Palette. Choose your app and confirm. For Claude Code,
 start a new session once after first connecting. For the Claude app, finish installing in the app.
 
 **Claude app without an editor** — Download and open
-[`infralens-0.3.11.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.11/infralens-0.3.11.mcpb).
+[`infralens-0.3.12.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.12/infralens-0.3.12.mcpb).
 Choose your project folder in the app and finish the installation.
 
 ### Claude Code
@@ -75,7 +83,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.11**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.12**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.

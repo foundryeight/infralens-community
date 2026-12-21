@@ -4,6 +4,22 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.12
+
+- Open large text point files (.xyz, .txt, .csv) as point clouds, and 2D arrays and points from
+  NumPy .npz archives. A LAS dataset (.lasd) offers to open the LAS/LAZ files beside it.
+- The 3D switch appears for every layer that can be seen in 3D, and orthophotos drape over the
+  terrain.
+- Point clouds: show, hide or isolate synthetic, key-point, withheld and overlap points, and colour
+  or filter by return number.
+- Agents can query LAS, LAZ and COPC files as tables, count points per class, sample many points or
+  describe several files in one call, and use CASE and FILTER in queries.
+- Large DWG and DXF drawings get a memory budget sized to your machine, and say what they left out.
+- ECW files report their placement from a world file beside them.
+- Files InfraLens opens show its icon in the Explorer, where your icon theme has none of its own.
+- Contours, drainage and ponding run faster, and the in-chat viewer sizes itself better.
+- The listing now names GeoJSON, Shapefile, KML and point clouds in its title.
+
 ## 0.3.11
 
 - InfraLens reads any file you open, and any local file your agent asks for, with no list of
@@ -59,15 +75,3 @@ certifies nothing.
 - LZW-compressed TIFFs with one row per strip open; dense dissolved shapefiles open in seconds.
 - Civil 3D .mms and other held formats say what to export.
 - Point-cloud noise no longer hides the ground in snapshots; larger KML and KMZ files open.
-
-## 0.3.7
-
-- Free use of Pro in preview builds ends at the paid launch. Each preview build shows its end
-  date (this one: 2027-03-31) in the status bar tooltip and See Plans; after it, the viewer stays
-  free and updating to a newer preview build keeps Pro open until 1.0.
-- Previews you can switch on: ArcGIS Pro layer, map and layout files list their layers and draw
-  local data with saved styles (`arcgis-docs`), and JPEG 2000 images list their size, bands, tiles
-  and resolution levels (`jpeg2000`).
-- A point cloud index interrupted by a full disk or a crash is rebuilt instead of used.
-- Stricter limits on damaged or hostile GeoJSON, HEC-RAS (HDF5) and MCP requests, and database
-  passwords go only over verified TLS.
