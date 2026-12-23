@@ -5,6 +5,7 @@
   "plugins": [
     {
       "name": "infralens-skills",
+      "displayName": "InfraLens Skills",
       "source": "./plugins/infralens-skills",
       "description": "Skills that teach Claude Code to use InfraLens for DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, shapefile, File Geodatabase, HEC-RAS and PDF plan sets, and to set InfraLens up when it is missing.",
       "category": "engineering",
@@ -13,6 +14,7 @@
     },
     {
       "name": "infralens",
+      "displayName": "InfraLens",
       "source": "./plugins/infralens",
       "description": "Read CAD, GIS, terrain and LiDAR files offline in Claude Code. Includes the InfraLens MCP server and setup help.",
       "category": "engineering",

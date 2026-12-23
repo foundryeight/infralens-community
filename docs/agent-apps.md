@@ -2,10 +2,12 @@
 
 Choose one connection per app. Existing connections keep working through editor updates and pick up
 new versions and setting changes live, with no reconnecting or server restart.
-InfraLens 0.3.12 runs offline on your computer: it reads any local file you or your agent open,
+InfraLens 0.3.13 runs offline on your computer: it reads any local file you or your agent open,
 read-only; never credential or system files; sends none of your files anywhere, and leaves your files unchanged.
 Set `infralens.agentFileAccess` to `listedFoldersOnly` in your editor's user settings if you prefer
-to confine tools to your workspace folders and `infralens.extraAllowedRoots`. Your agent can send tool
+to confine tools to your workspace folders and `infralens.extraAllowedRoots`. That setting covers the
+editor and the connections made from it. It does not reach the standalone app bundle or the Gemini CLI
+extension, which can read any local file your agent names. Your agent can send tool
 answers to its AI provider.
 
 Installing or using InfraLens means you agree to the [terms](../TERMS.md). There is no separate
@@ -34,7 +36,7 @@ Choose **Claude Desktop** or **Claude Desktop (Microsoft Store)** in Connect. If
 is missing from the list, open it once and try again. Connect opens the local installer
 included with your version of InfraLens.
 Without an editor, download and open
-[`infralens-0.3.12.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.12/infralens-0.3.12.mcpb).
+[`infralens-0.3.13.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.13/infralens-0.3.13.mcpb).
 The Claude app supplies Node.js. Choose your folders, leave the key blank for Free and finish
 installing in the app. Manage the bundle in the app's extension settings.
 
@@ -72,12 +74,18 @@ Needs [Node.js](https://nodejs.org) 20 or later installed (the `node` command).
 agy plugin install https://github.com/foundryeight/infralens-community
 ```
 
-Antigravity then asks for two settings:
+The plugin installs switched off. Open `/plugin` in the Antigravity command line, turn InfraLens on
+and enter two settings:
 
 | Setting | What to enter |
 | --- | --- |
-| Project folder | The full path of your primary project folder (for relative paths) |
-| InfraLens Pro licence key | Your key, or `none` |
+| Project folder | The full path of your project folder |
+| InfraLens Pro licence key | Your key, or the word `none` |
+
+InfraLens reads only inside the project folder, read-only. It refuses credential and system
+files and changes nothing. What it reads goes back to your agent, and Antigravity may send it to
+its AI provider (see the [privacy notice](../PRIVACY.md)). To work on another project, change the
+folder in `/plugin`. Ask the agent to run `infralens_status` to check the connection.
 
 The plugin also adds the InfraLens QA skill.
 

@@ -80,7 +80,8 @@ try {
     try {
       const t0 = performance.now();
       channel = msg.stream;
-      const header = JSON.parse(channel ? cad.ReadStream(channel.size) : cad.Read(new Uint8Array(msg.bytes), msg.isDwg));
+      const attributes = msg.attributes === true;
+      const header = JSON.parse(channel ? cad.ReadStream(channel.size, attributes) : cad.Read(new Uint8Array(msg.bytes), msg.isDwg, attributes));
       const geometry = header.ok ? cad.TakeGeometry() : new Float64Array(0);
       // A copy made by the marshaller: ours to hand over without copying again.
       const out = geometry instanceof Float64Array ? geometry : Float64Array.from(geometry);

@@ -29,7 +29,7 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 | `infralens_profile` | Profile along a line | Use this for a cross-section or long section instead of sampling and plotting it yourself. |
 | `infralens_volume` | Cut and fill between two surfaces | Use this for cut/fill instead of differencing rasters yourself. |
 | `infralens_ponding` | Ponds on a surface | Use this to find where water would stand on a surface instead of writing a depression-filling script. |
-| `infralens_entity_diff` | Compare two revisions of a drawing | Use this to compare two revisions of a drawing or vector file instead of diffing them with a script. |
+| `infralens_entity_diff` | Compare two revisions of a drawing or table | Use this to compare two revisions of a drawing, vector file or table (with "key") instead of diffing them with a script. |
 | `infralens_pdf_diff` | Compare two revisions of a PDF plan set | Use this to compare two revisions of a PDF plan set (Rev A and Rev B). |
 | `infralens_lint` | Check project data against its rules | Use this to check project data against its .infralens.rules.yaml. |
 | `infralens_snapshot` | Picture of files or a map | Use this to look at data instead of plotting it with matplotlib, and again after any change. |
@@ -38,7 +38,7 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 | `infralens_hecras` | HEC-RAS 2D results at a point or for a plan | Use this for what a HEC-RAS model computed instead of reading its HDF5 file yourself (h5py, rashdf). |
 | `infralens_project_map` | Map how a project's files relate | Call this first on a project folder, before describing its files one at a time: every file InfraLens reads under it and how they relate, in one answer. |
 | `infralens_status` | How InfraLens is running | Use this when an InfraLens tool refuses a folder, is slow, or answers from an older version, before guessing at the cause. |
-| `infralens_surface_qa` | Check a TIN for errors | Use this to check a LandXML TIN for triangulation errors before trusting its volumes, instead of writing mesh checks. |
+| `infralens_surface_qa` | Check a TIN or DEM for errors | Use this to check a LandXML TIN or a GeoTIFF DEM for errors before trusting its volumes. |
 | `infralens_alignment_profile` | Profile along an alignment | Use this for a long section, grades or cross sections along an alignment or centerline instead of stationing it yourself. |
 | `infralens_foot_check` | Check two files for a foot mix-up | Use this when two files that should line up are a few feet apart, to test for a US survey foot / international foot mix-up instead of fitting a shift yourself. |
 | `infralens_find` | Find engineering files | Use this to find engineering files by name, kind or folder. |

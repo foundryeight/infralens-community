@@ -11,13 +11,14 @@
       "env": {
         "INFRALENS_MCP_FROM": "bundle",
         "INFRALENS_CHANNEL": "antigravity",
+        "INFRALENS_AGENT_FILE_ACCESS": "listedFoldersOnly",
         "INFRALENS_LICENCE": "${INFRALENS_LICENCE}"
       },
       "variables": [
         {
           "name": "INFRALENS_FOLDER",
           "title": "Project folder",
-          "description": "The full path of your primary project folder (used for relative paths; InfraLens reads local files read-only, refuses credential and system files, and writes nothing in them)."
+          "description": "The full path of your project folder. InfraLens reads only inside it, read-only, refuses credential and system files and changes nothing. What it reads goes to your agent, which may send it to its AI provider."
         },
         {
           "name": "INFRALENS_LICENCE",

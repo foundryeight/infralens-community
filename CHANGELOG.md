@@ -4,6 +4,33 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.13
+
+- Cut and fill between simple surfaces of a few triangles is now accurate without choosing a cell
+  size. Earlier versions could be off by 20 % or more. InfraLens also says when a cell size you
+  choose is coarse for the shape.
+- Large GeoTIFFs, raster statistics and drawings with many curves or hatches open and answer faster.
+  If something looks wrong, add `core-wasm-off` to the `infralens.previewFeatures` setting to go
+  back, and tell us.
+- Snapshots can show two to four maps side by side, with the same extent and matching colours.
+- Raster clips and differences are saved at full size, up to 4 GB.
+- Compare two revisions of a table row by row, even between formats such as CSV and Parquet.
+- Check a GeoTIFF terrain for holes, steps and spikes, and a LandXML design for possible file
+  problems before you transfer it.
+- Agents can read block attributes from DWG and DXF drawings, and sample up to 200,000 points at once.
+- Ponding works on a large terrain's own cells. Give a coarser cell size for a quicker answer.
+- PDF sheet numbers are read from their title block labels, and changed pictures are reported.
+- A damaged hatch in a DXF no longer freezes InfraLens, and very dense drawings no longer go blank
+  in the in-chat 3D view.
+- Other programs can save over a raster while it is open in InfraLens.
+- Very large unsigned whole numbers in Parquet tables no longer show as negative.
+- The Claude Code plugin explains what to do when Node.js is missing, and installs nothing without a
+  yes.
+- InfraLens now counts updates as well as installs. Once for each new version, and only while your
+  editor's telemetry is on, it sends its version, whether it was a new install or an update, and the
+  kind of editor. Never your files, paths or names. Turn it off with the `infralens.countInstall`
+  setting. Windows opened at the same moment may each send it. The privacy notice is updated to match.
+
 ## 0.3.12
 
 - Open large text point files (.xyz, .txt, .csv) as point clouds, and 2D arrays and points from
@@ -61,17 +88,3 @@ certifies nothing.
   raster styles and label classes are shown, and packages say what to export instead
   (`arcgis-docs`); small JPEG 2000 images can be viewed as an image or terrain with their
   embedded map grid (`jpeg2000`); point clouds list what their headers declare (`pointcloud`).
-
-## 0.3.8
-
-- Nothing asks you to accept terms any more: installing or using InfraLens is agreeing. The
-  terms are one click away under Licence Terms in the Start view.
-- AI agents in VS Code Chat find InfraLens's tools at once, with no setup and no server to start
-  by hand. A setting turns this off.
-- Connect AI Agents is one short screen, and ends with one line saying which apps to restart.
-  The connection status is a short list of the apps you have.
-- HEC-RAS snapshots draw the result you ask for (for example maximum depth).
-- Cut/fill volumes are no longer inflated when the two rasters' overviews were built differently.
-- LZW-compressed TIFFs with one row per strip open; dense dissolved shapefiles open in seconds.
-- Civil 3D .mms and other held formats say what to export.
-- Point-cloud noise no longer hides the ground in snapshots; larger KML and KMZ files open.

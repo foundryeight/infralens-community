@@ -13,8 +13,8 @@ files offline. Use one InfraLens connection per app.
 Look for tools named `infralens_status`, `infralens_describe` or `infralens_project_map`.
 
 - If they are there, call `infralens_status` and carry on with the infralens-qa skill.
-- If they are not, do not write a Python script to read the file instead. Tell the user InfraLens
-  is not connected and offer the steps below.
+- If they are not, say InfraLens is not connected and offer the steps below. If the user would rather
+  go on without it, help another way and say the numbers did not come from InfraLens.
 
 ## 2. Offer the route for the user's app
 

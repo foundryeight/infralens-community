@@ -2,7 +2,7 @@
   "name": "infralens",
   "displayName": "InfraLens",
   "description": "Offline, read-only CAD, GIS, terrain and LiDAR inspection for AI agents: DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, Shapefile, GeoPackage, File Geodatabase, HEC-RAS and PDF plan sets.",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "logo": "logo.png",
   "author": {
     "name": "Foundry Eight"

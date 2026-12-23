@@ -3,17 +3,12 @@
     "infralens": {
       "command": "node",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/dist/index.cjs",
+        "${CLAUDE_PLUGIN_ROOT}/start.cjs",
         "mcp",
-        "--no-cache",
-        "--roots",
-        "${CLAUDE_PROJECT_DIR}"
+        "--no-cache"
       ],
       "env": {
-        "INFRALENS_MCP_FROM": "bundle",
-        "INFRALENS_CLAUDE_PLUGIN": "1",
-        "INFRALENS_LICENCE": "${user_config.licence_key}",
-        "INFRALENS_EXTRA_ROOTS": ""
+        "CLAUDE_PLUGIN_OPTION_LICENCE_KEY": "${user_config.licence_key}"
       }
     }
   }
