@@ -2,7 +2,7 @@
 
 Choose one connection per app. Existing connections keep working through editor updates and pick up
 new versions and setting changes live, with no reconnecting or server restart.
-InfraLens 0.3.17 runs offline on your computer: it reads any local file you or your agent open,
+InfraLens 0.3.18 runs offline on your computer: it reads any local file you or your agent open,
 read-only; never credential or system files; sends none of your files anywhere, and leaves your files unchanged.
 With Pro, agents connected from your editor can also save results as new files in one folder: run
 **InfraLens: Results Folder for AI Agents** and pick it once per project. They never change or replace a file.
@@ -38,7 +38,7 @@ Choose **Claude Desktop** or **Claude Desktop (Microsoft Store)** in Connect. If
 is missing from the list, open it once and try again. Connect opens the local installer
 included with your version of InfraLens.
 Without an editor, download and open
-[`infralens-0.3.17.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.17/infralens-0.3.17.mcpb).
+[`infralens-0.3.18.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.18/infralens-0.3.18.mcpb).
 The Claude app supplies Node.js. Choose your folders, leave the key blank for Free and finish
 installing in the app. Manage the bundle in the app's extension settings.
 
@@ -73,6 +73,23 @@ with `/add-dir` or **+** and **Add folder** in the desktop app, and any listed i
 project's settings. When Claude Code stops reporting a folder, InfraLens stops reading it,
 unless another listed folder contains it. Allowing Claude to read a single file does not add its
 folder. The plugin saves no data derived from your files.
+
+### Adding the plugin in the Claude app
+
+The plugin is made for Claude Code. For chats in the Claude app, use the [installer above](#claude-app)
+instead: Claude doesn't start a plugin's local server in a chat. We haven't confirmed that the plugin
+works in Cowork.
+
+1. In the Claude app open **Plugins** (or **Customize**, then **Plugins**). Choose **Add**, then
+   **Add marketplace**, and enter `foundryeight/infralens-community` as the repository.
+2. Find **InfraLens** in that marketplace and select **Add**. **InfraLens Skills** is a different
+   plugin: it offers guidance only and can't read files.
+
+**Don't see InfraLens?** Use **Check for updates** on the marketplace. If it still isn't listed, remove
+the marketplace under **Add**, then **Manage marketplaces**, and add it again. Removing it also
+uninstalls the plugins you added from it, so add those again too. If that doesn't help, run the two
+commands above in Claude Code, or use the [installer](#claude-app), and
+[tell us](https://github.com/foundryeight/infralens-community/issues/new/choose).
 
 ## Antigravity
 

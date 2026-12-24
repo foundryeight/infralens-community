@@ -4,6 +4,15 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.18
+
+- Large GeoTIFFs that store 64-bit values and have no overviews (about 34 to 64 million cells) open
+  again. They were refused with a message about a 256 MiB window. Large 16-bit colour images also draw
+  when zoomed out.
+- Ponding and flow paths over whole large surfaces are worked out faster, with the same answers.
+- The guide for agent apps says how to add the plugin in the Claude app, and what to do if InfraLens
+  isn't listed.
+
 ## 0.3.17
 
 - Measure again: lengths and areas from DWG drawings with tilted circles, arcs, text or blocks. Earlier
@@ -96,15 +105,3 @@ certifies nothing.
 - InfraLens now counts installs: once per install, and only while your editor's telemetry is on, it
   sends one anonymous request with its version and the kind of editor. Never your files, paths or
   names. Turn it off with the `infralens.countInstall` setting.
-
-## 0.3.10
-
-- Very large images without overviews (such as drone orthomosaics) now show at once: first their
-  outline, then the whole image from a quick preview, sharpening as InfraLens builds overviews
-  in the background on every core. They are kept in InfraLens's cache, never in your file, so
-  the next open is instant. If they are large, you are asked once the preview is on screen.
-- Panning a large stripped TIFF at full detail is several times faster.
-- A DXF drawing is no longer sometimes left open after it is read, which could stop other
-  programs from saving over it.
-- The terms now say plainly that the agent tools are on in a trusted workspace, and how to turn
-  them off.

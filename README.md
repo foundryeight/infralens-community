@@ -56,7 +56,7 @@ in the Command Palette. Choose your app and confirm. For Claude Code,
 start a new session once after first connecting. For the Claude app, finish installing in the app.
 
 **Claude app without an editor** — Download and open
-[`infralens-0.3.17.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.17/infralens-0.3.17.mcpb).
+[`infralens-0.3.18.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.18/infralens-0.3.18.mcpb).
 Choose your project folder in the app and finish the installation.
 
 ### Claude Code
@@ -72,6 +72,9 @@ The plugin includes the MCP server. It needs Node.js 20 or later on your PATH.
 Start a new session and ask Claude to run `infralens_status` to check the project folder.
 The separate [InfraLens Skills](plugins/infralens-skills/README.md) plugin offers guidance only.
 
+Adding it from the Claude app's **Plugins** page instead, or don't see **InfraLens** there? See
+[adding the plugin in the Claude app](docs/agent-apps.md#adding-the-plugin-in-the-claude-app).
+
 ### Antigravity, Gemini CLI and Codex
 
 For help switching connections or setting up other apps, see the
@@ -86,7 +89,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.17**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.18**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.

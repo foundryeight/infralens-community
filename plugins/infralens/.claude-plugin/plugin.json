@@ -1,7 +1,7 @@
 {
   "name": "infralens",
   "displayName": "InfraLens",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Read CAD, GIS, terrain and LiDAR files in your project and the other folders of your session, offline. Includes the InfraLens MCP server.",
   "author": {
     "name": "Foundry Eight LLC"

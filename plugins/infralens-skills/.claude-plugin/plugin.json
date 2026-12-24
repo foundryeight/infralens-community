@@ -1,7 +1,7 @@
 {
   "name": "infralens-skills",
   "displayName": "InfraLens Skills",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Use InfraLens to inspect CAD, GIS, terrain, LiDAR and HEC-RAS files offline, and set it up when it is missing.",
   "author": {
     "name": "Foundry Eight"
