@@ -31,12 +31,22 @@ Claude Code needs Node.js 20 or later on your PATH to start the server. You can 
 "set up InfraLens". It checks for Node.js and helps you install it, and it installs nothing without
 your OK.
 
-Start a new session and ask Claude to run `infralens_status` and check for one workspace
-folder.
+Start a new session and ask Claude to run `infralens_status`, which names the folders it can read.
 
-If you already use InfraLens in Claude Code through your editor, keep that connection or
-disconnect it before adding the plugin. Use one server per session. The separate
-`infralens-skills` plugin provides guidance only.
+## Files in other folders
+
+In Claude Code, InfraLens reads the folders of your session, not only the project. To let it read
+another one, add it for Claude: run `/add-dir` with the folder, or in the Claude desktop app's Code
+tab click **+** and **Add folder**. There is nothing to set in InfraLens and no restart. Allowing
+Claude to read a single file does not add its folder. InfraLens does not take your whole home folder
+or a whole disk: add a folder inside it.
+
+If your editor already connects InfraLens to Claude Code, you don't need this plugin. Claude Code uses
+one of the two: while the plugin is installed, it skips your editor's connection, with that
+connection's folders and cache. `infralens_status` says so. To go back to the editor's connection, run
+`claude plugin uninstall infralens@foundryeight` in a terminal and start a new session. If you
+installed it for one project, add `--scope project` or `--scope local` and run it in that folder.
+Turning the plugin off is not enough. The separate `infralens-skills` plugin provides guidance only.
 
 ## Free and Pro
 
@@ -49,14 +59,19 @@ Never paste your key into chat. See the
 ## What the plugin runs
 
 The plugin starts one local program with Node.js: `start.cjs`, which sets a few options and loads
-the InfraLens MCP server in `dist/`. The server is compiled; its source is not published. It reads
-only the project you have open, writes nothing into it, and makes no network request. On first use
-it puts the verified drawing runtime in its own plugin cache. It has no hooks and installs no
+the InfraLens MCP server in `dist/`. The server is compiled; its source is not published. In
+Claude Code it reads the open project and the other folders in your session: those you add, and any
+listed in your settings or the project's settings. When Claude Code stops reporting a folder,
+InfraLens stops reading it, unless another listed folder contains it. Elsewhere it reads only the
+open project. Credential, browser, agent and system files stay blocked. Rules you set for Claude's
+own Read tool do not apply to InfraLens. It writes nothing into your folders and makes no network
+request. On first use it puts the verified drawing runtime in its own plugin cache. It has no hooks and installs no
 packages.
 
 ## Privacy policy
 
-This server collects nothing, sends nothing to us and keeps no copy of your files. What it answers
+This server collects nothing, sends nothing to us and saves no data derived from
+your files. What it answers
 goes to Claude, so Anthropic's terms cover it from there. Read the full
 [InfraLens privacy notice](https://github.com/foundryeight/infralens-community/blob/main/PRIVACY.md).
 Questions: see [support](https://github.com/foundryeight/infralens-community/blob/main/SUPPORT.md).

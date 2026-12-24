@@ -4,7 +4,14 @@ description: Use when the user wants to open, inspect, measure or compare an eng
 ---
 
 If the `infralens_*` tools are available, run `infralens_status` first to check the version and
-access mode, then answer the user's question. The rest of this page is for when they are missing.
+access mode, then answer the user's question. If it warns that the editor's connection is skipped, tell
+the user once what that means and let them choose. If a file is refused because its folder is not in the
+session, ask the user to add that folder with `/add-dir` or, in the desktop app, **+** and **Add
+folder**, then try again. Do not add it or change a setting yourself. The rest of this page is for when they are missing.
+
+Call `infralens_query` instead of writing a script for points in polygons, raster statistics per zone,
+CAD hatch areas and block counts, PDF sheet lists and schedules. Give it a path alone to see its
+tables; filtering and totals are part of InfraLens Pro.
 
 Say InfraLens is not running and offer to help fix it. If the user would rather go on without it, help
 another way and say the numbers did not come from InfraLens.

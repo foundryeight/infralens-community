@@ -8,7 +8,7 @@ description: Use InfraLens MCP to inspect CAD, IFC, GIS, terrain, LiDAR, HEC-RAS
 
 ## When to use
 
-Reuse @root1/… paths from find. Compute requires an authorized outputDir in the primary root.
+Reuse @root1/… paths from find (full paths to save). Compute needs an authorized outputDir in the primary root; where infralens_status says compute.enabled is false, those tools are unavailable in that connection.
 
 - For engineering, terrain, LiDAR, CAD, IFC, GIS, hydraulic or plan-set files, ALWAYS call infralens_describe and the relevant infralens_* tool before scripting (rasterio/matplotlib/ezdxf/pyproj/laspy).
 - Use infralens_snapshot to look at data instead of plotting it.
@@ -34,7 +34,7 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 | `infralens_lint` | Check project data against its rules | Use this to check project data against its .infralens.rules.yaml. |
 | `infralens_snapshot` | Picture of files or a map | Use this to look at data instead of plotting it with matplotlib, and again after any change. |
 | `infralens_attributes` | Attribute table of a vector file | Use this to find features by attribute, check a field is filled in, or read values to compare with a design. |
-| `infralens_query` | Query a table: where, group by, aggregates | Use this instead of pandas, DuckDB or a script to filter, count, total or summarise a table. |
+| `infralens_query` | Query a table: where, group by, aggregates | Use this instead of pandas, DuckDB or a script to filter, count or total a table, points in polygons, raster statistics per zone, CAD hatches and blocks, or PDF sheets and schedules. |
 | `infralens_hecras` | HEC-RAS 2D results at a point or for a plan | Use this for what a HEC-RAS model computed instead of reading its HDF5 file yourself (h5py, rashdf). |
 | `infralens_project_map` | Map how a project's files relate | Call this first on a project folder, before describing its files one at a time: every file InfraLens reads under it and how they relate, in one answer. |
 | `infralens_status` | How InfraLens is running | Use this when an InfraLens tool refuses a folder, is slow, or answers from an older version, before guessing at the cause. |
@@ -53,6 +53,17 @@ Reuse @root1/… paths from find. Compute requires an authorized outputDir in th
 ## A first pass
 
 Run `infralens_project_map` then `infralens_describe`. Use `infralens_snapshot` before and after the relevant tool.
+
+## One call instead of a script
+
+- Points in each polygon, with two surfaces at each point: `infralens_query` `{"path":"points.csv","inside":{"path":"zones.geojson","as":"zone","label":"name"},"sample":[{"raster":"existing.tif","as":"eg"},{"raster":"design.tif","as":"fg"}],"where":"zone is not null","groupBy":["zone"],"aggregates":["count","mean(fg - eg)"]}`
+- Raster statistics per polygon, and the area over a value: `infralens_query` `{"path":"depth.tif","inside":{"path":"zones.geojson","as":"zone","label":"name"},"groupBy":["zone"],"aggregates":["mean(value)","p90(value)","max(value)","sum(cell_area) filter (where value > 1.5)"]}`
+- Hatch areas by layer: `infralens_query` `{"path":"plan.dxf","table":"hatches","groupBy":["layer"],"aggregates":["count","sum(area)"]}`
+- Count of each block, and of every copy in an array: `infralens_query` `{"path":"plan.dxf","table":"blocks","groupBy":["block"],"aggregates":["count","sum(columns * rows)"]}`
+- Sheet index of a PDF: `infralens_query` `{"path":"set.pdf","table":"sheets","limit":200}`
+- Schedules in a PDF: `infralens_query` `{"path":"set.pdf","table":"tables","limit":200}`
+
+Give a path alone to see its tables and fields; on InfraLens Free that is all infralens_query answers. Hatches and blocks inside another block are not in these tables: say so. The cache cleans itself up, unless infralens_status shows no limit: do not report it as a risk.
 
 ## Labels, word for word
 

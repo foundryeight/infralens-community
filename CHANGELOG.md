@@ -4,6 +4,35 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.17
+
+- Measure again: lengths and areas from DWG drawings with tilted circles, arcs, text or blocks. Earlier
+  versions drew these in the wrong place and counted them. They are now left out, and InfraLens says
+  how many.
+- Measure again: a volume inside a box, a clip to a box, or ponds in a box or in the map view, if your
+  surface has cells of 0.1 or smaller, or 1 ft cells stored in metres (0.3048). A strip one cell wide
+  at the edge could be counted or left out by mistake. Volumes of whole surfaces were right.
+- Run cut and fill and slope rules again on surfaces with such small cells. They now check the last row
+  and column too.
+- Ponding works on very detailed surfaces, such as drone surveys with cells of a few centimetres. It
+  could stop with an error, or in rare cases draw an island as a pond.
+- Terrain can be made from point clouds at small cell sizes that were sometimes refused.
+- 3D polylines that face straight down in DXF files are no longer mirrored, and a map of a drawing
+  saved in 3D opens in 3D again.
+- Ponding, contours, surface checks, and volumes over many regions or detailed boundaries are worked
+  out faster, with the same answers.
+- Pick a results folder once per project, and connected agents can save new files there without a
+  restart (Pro). They never change or replace a file.
+- Agents see how many hatches, blocks and dimensions each drawing layer has.
+- The Claude Code plugin reads folders you add with `/add-dir` or **Add folder**. Before, it read only
+  the open project.
+- Links to open a file in InfraLens now open the editor you are using, or say which app they open.
+- Preview, in the Antigravity App: an interactive map in the side pane, and `.tif`, `.dxf`, `.dwg`,
+  `.las` and `.laz` files you click in a chat open in InfraLens. On in the Antigravity plugin; in the
+  editor, add `chat-viewer` to `infralens.previewFeatures`.
+- Preview, in the chat viewer: large drawings show every line in 3D. If drawing gets slow, the smallest
+  lines are hidden while you move, InfraLens says how many, and they come back when you stop.
+
 ## 0.3.13
 
 - Cut and fill between simple surfaces of a few triangles is now accurate without choosing a cell
@@ -79,12 +108,3 @@ certifies nothing.
   programs from saving over it.
 - The terms now say plainly that the agent tools are on in a trusted workspace, and how to turn
   them off.
-
-## 0.3.9
-
-- Large LAS point clouds index several times faster: a 50-million-point file now builds its
-  index in about 5 seconds on a 4-core test machine (about 20 seconds in 0.3.8).
-- Previews you can switch on: ArcGIS Pro projects (.aprx) list their maps and open one, saved
-  raster styles and label classes are shown, and packages say what to export instead
-  (`arcgis-docs`); small JPEG 2000 images can be viewed as an image or terrain with their
-  embedded map grid (`jpeg2000`); point clouds list what their headers declare (`pointcloud`).

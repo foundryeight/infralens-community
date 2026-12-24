@@ -10,6 +10,7 @@ InfraLens is an extension for VS Code and editors built on it (Cursor, Windsurf,
 an MCP server for AI agents. It reads GeoJSON, Shapefile, KML, DWG, DXF, GeoTIFF, LAS/LAZ, File Geodatabase,
 GeoPackage, GeoParquet, LandXML, IFC, HEC-RAS, PDF plan sets and more. InfraLens reads any local file
 you or your agent open, read-only; never credential or system files; sends none of your files anywhere.
+With Pro, agents can also save results as new files in one folder you pick; they never change or replace a file.
 What it reads goes to the AI agent you connect, which may send it to its AI provider.
 
 This is the public home of InfraLens: issues and requests, screenshots, agent skills, and the terms
@@ -55,7 +56,7 @@ in the Command Palette. Choose your app and confirm. For Claude Code,
 start a new session once after first connecting. For the Claude app, finish installing in the app.
 
 **Claude app without an editor** — Download and open
-[`infralens-0.3.13.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.13/infralens-0.3.13.mcpb).
+[`infralens-0.3.17.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.17/infralens-0.3.17.mcpb).
 Choose your project folder in the app and finish the installation.
 
 ### Claude Code
@@ -75,6 +76,7 @@ The separate [InfraLens Skills](plugins/infralens-skills/README.md) plugin offer
 
 For help switching connections or setting up other apps, see the
 [agent setup guide](docs/agent-apps.md). You can also install directly in Antigravity or Gemini CLI.
+Both need [Node.js](https://nodejs.org) 20 or later installed first.
 
 ```
 agy plugin install https://github.com/foundryeight/infralens-community
@@ -84,7 +86,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.13**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.17**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.

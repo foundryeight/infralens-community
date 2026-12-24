@@ -44,11 +44,14 @@ from your use of InfraLens.
   setting `infralens.agentFileAccess` to `listedFoldersOnly` in your user settings confines tools to
   your open workspace folders and `infralens.extraAllowedRoots`. That setting covers the editor and
   the connections made from it, not the separately installed Claude app bundle or Gemini CLI
-  extension. Its answers can contain file and layer names, coordinates, attribute
+  extension. The InfraLens plugin for Claude Code reads the open project and the other folders Claude
+  Code lists for your session: those you add, and any in your settings or the project's settings.
+  It refuses the same credential and system files and saves no data derived from yours. Its answers can contain file and layer names, coordinates, attribute
   values and pictures of your data. The agent may send them to its model provider. That is governed
   by the agent's and the provider's terms, not by us. **InfraLens: Agent Tools in This Workspace**
   turns off editor tools. Stop separate MCP processes and remove their client entries
-  to disconnect them. Standalone compute output requires a directory authorized at launch.
+  to disconnect them. Connected agents can save
+  results only in a folder you pick for the project; a server started by hand needs one named at launch.
   Cached data is controlled separately. The optional Connect package is separate from
   the VSIX and contacts the database hosts you configure.
 - **What you choose to send us.** If you email us or file a report, we receive what you send. The
@@ -71,6 +74,7 @@ A backup of a client configuration can contain its credentials. Protect it like 
 | An acceptance of the licence kept by versions before 0.3.8 (its version only; nothing reads it now) | The editor's state for InfraLens; for the command line, a `terms-accepted` file in your configuration folder (`%APPDATA%\InfraLens`, `~/Library/Application Support/InfraLens` or `~/.config/infralens`) | Uninstall, or delete the file |
 | Up to 8 recently opened file paths, for the Start view | The editor's state for InfraLens on that computer (a remote window keeps its own list, named by the remote machine); not synced | **Clear Recent Files**, or uninstall |
 | Your choices: agent tools allowed per workspace, file-access mode (`anyLocalFile` or `listedFoldersOnly`), optional listed folders, the coordinate systems, units, columns and raster readings you chose for files, notices already shown, the last version counted (section 2), which agent guidance files were written | The editor's state, `infralens-state.json` in the editor's storage for InfraLens, and your settings | Change them in InfraLens or in settings; uninstall |
+| The results folder you pick for a project, if you pick one: its path and the project's | `results-folders/` in the editor's storage for InfraLens | **Results Folder for AI Agents** → **Turn Off** |
 | The InfraLens log | The editor's Output panel and log folder. File kinds, sizes and timings, the InfraLens, platform and editor versions; names only if you turn on **Log File Names** | Managed by the editor |
 | A licence key, if you enter one (none is needed in the preview) | The editor's secret storage | **InfraLens: Remove Licence** |
 | Agent connections you make with **Connect AI Agents** | An `infralens` entry naming the editor's runtime, the launcher script and your primary workspace folder (for relative paths) in the settings file of each agent you pick; a one-time `.infralens-backup` beside each file; for Claude Code, `skills/infralens/` in its folder (`~/.claude`, or `CLAUDE_CONFIG_DIR`); if you choose guidance, `~/.claude/skills/infralens-qa/SKILL.md` and Windsurf's global rules; the supervising launcher script and `infralens-state.json` in the editor's storage | **Remove Agent Guidance** removes the guidance files; **Disconnect AI Agents** or manual deletion removes the entries and the plugin folder; uninstalling removes none of them |

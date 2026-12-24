@@ -1,6 +1,6 @@
 {
   "name": "infralens",
-  "version": "0.3.13",
+  "version": "0.3.17",
   "description": "Offline, read-only CAD, GIS, terrain and LiDAR inspection for AI agents: DWG, DXF, GeoTIFF, LAS/LAZ, LandXML, Shapefile, GeoPackage, File Geodatabase, HEC-RAS and PDF plan sets.",
   "contextFileName": "agent-rules/infralens.md",
   "mcpServers": {
