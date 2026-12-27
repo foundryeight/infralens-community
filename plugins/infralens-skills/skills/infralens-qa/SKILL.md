@@ -8,7 +8,7 @@ description: Use InfraLens MCP to inspect CAD, IFC, GIS, terrain, LiDAR, HEC-RAS
 
 ## When to use
 
-Reuse @root1/… paths from find (full paths to save). Compute needs an authorized outputDir in the primary root; where infralens_status says compute.enabled is false, those tools are unavailable in that connection.
+Reuse @root1/… paths from find (full paths to save). Compute needs an authorized outputDir in the primary root; where infralens_status says compute.enabled is false, those tools are unavailable there.
 
 - For engineering, terrain, LiDAR, CAD, IFC, GIS, hydraulic or plan-set files, ALWAYS call infralens_describe and the relevant infralens_* tool before scripting (rasterio/matplotlib/ezdxf/pyproj/laspy).
 - Use infralens_snapshot to look at data instead of plotting it.
@@ -27,7 +27,7 @@ Reuse @root1/… paths from find (full paths to save). Compute needs an authoriz
 | `infralens_layers` | List layers and coordinate system | Use this to list the layers and quantities of a DXF, DWG or vector file instead of parsing it yourself (ezdxf, GDAL). |
 | `infralens_sample_elevation` | Elevation at a point | Use this for the elevation at a point instead of reading raster cells yourself. |
 | `infralens_profile` | Profile along a line | Use this for a cross-section or long section instead of sampling and plotting it yourself. |
-| `infralens_volume` | Cut and fill between two surfaces | Use this for cut/fill instead of differencing rasters yourself. |
+| `infralens_volume` | Cut and fill: surfaces or pad | Use this for surface or pad cut/fill instead of differencing rasters. |
 | `infralens_ponding` | Ponds on a surface | Use this to find where water would stand on a surface instead of writing a depression-filling script. |
 | `infralens_entity_diff` | Compare two revisions of a drawing or table | Use this to compare two revisions of a drawing, vector file or table (with "key") instead of diffing them with a script. |
 | `infralens_pdf_diff` | Compare two revisions of a PDF plan set | Use this to compare two revisions of a PDF plan set (Rev A and Rev B). |

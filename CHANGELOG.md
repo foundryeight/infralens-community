@@ -4,6 +4,32 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.20
+
+- Look again at very large drawings, and drawings with about 50 or more kinds of block: in VS Code and
+  other editors, some of their lines could be missing without a warning. They are now shown whole.
+- Check again: heights from NetCDF grids with several no-data values or a valid range, from GeoTIFFs that
+  carry a map scale tag, from LandXML whose units and coordinate system disagree, and from ASCII grids
+  with wrapped rows. Earlier versions could read these wrongly. Drawing comparisons also no longer report
+  moved shapes as added and removed.
+- InfraLens now warns about things it doesn't apply: a separate mask file, or no-data, scale and offset
+  settings, beside a GeoTIFF. The heights are still read as stored.
+- Ponding on a grid whose cells aren't square can understate ponds. InfraLens now says so and suggests a
+  cell size to ask for.
+- A partly damaged or cut-short GeoTIFF opens with gaps instead of failing. InfraLens says how much is
+  missing and where, and measurements leave it out. Some damage can't be detected.
+- Very large drawings (over 2 million line segments) show every line in the editor's 3D view, also on a
+  surface. If your computer can't keep up, some lines are hidden while you move, hatching first.
+  InfraLens says how many, and they come back when you stop.
+- Drawings still open in 2D. When a DXF or DWG has real heights, InfraLens says so and offers
+  **View in 3D**.
+- Ask an agent for the cut and fill of a flat or sloped pad from just an outline and an elevation, or for
+  the elevation that balances cut and fill (Pro). It is a preliminary QA estimate, like every volume.
+- Ask an agent for the exact median or any percentile of very large rasters, whole or by zone (Pro).
+- Large GeoTIFFs, profiles, and questions about a large LAS or LAZ point cloud you have already opened
+  are faster, with the same answers.
+- Damaged or hostile files are handled more safely, and long contour lines can be saved to a GeoPackage.
+
 ## 0.3.18
 
 - Large GeoTIFFs that store 64-bit values and have no overviews (about 34 to 64 million cells) open
@@ -84,24 +110,3 @@ certifies nothing.
 - Files InfraLens opens show its icon in the Explorer, where your icon theme has none of its own.
 - Contours, drainage and ponding run faster, and the in-chat viewer sizes itself better.
 - The listing now names GeoJSON, Shapefile, KML and point clouds in its title.
-
-## 0.3.11
-
-- InfraLens reads any file you open, and any local file your agent asks for, with no list of
-  allowed folders to keep up. It stays read-only and local, and it never reads credential,
-  browser-profile or system files.
-- Settings and updates reach your connected agents at once: no running Connect again, no
-  restarting the server in your agent app.
-- "Ask before writing" now always uses your own setting, and says which limit it used when it asks.
-- The editor and your agents share one cache for the same file, however its path is spelled.
-- IFC models answer quantity takeoffs in one call, and PDF plan sets can be queried as sheets, text
-  and schedules.
-- Large LiDAR clouds and COPC files open faster and use less memory; large smooth polygons fill
-  in milliseconds.
-- DWGs reopen from the cache after a restart, and the viewer gains right-click menus and zoom to layer.
-- Claude Code users can install InfraLens, server included, as one plugin, and it is listed once.
-- DXF, GeoJSON and KML links from an agent chat open in the InfraLens viewer instead of as text.
-- Large DXF drawings can no longer use unbounded memory; anything left out is reported.
-- InfraLens now counts installs: once per install, and only while your editor's telemetry is on, it
-  sends one anonymous request with its version and the kind of editor. Never your files, paths or
-  names. Turn it off with the `infralens.countInstall` setting.
