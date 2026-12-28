@@ -44,10 +44,10 @@ Reuse @root1/… paths from find (full paths to save). Compute needs an authoriz
 | `infralens_find` | Find engineering files | Use this to find engineering files by name, kind or folder. |
 | `infralens_ifc` | Inspect IFC | Use this for IFC structure, properties, quantities or clash screening. |
 | `infralens_compute_raster` | Compute raster | Use this for raster output (clip, mosaic, cog, reproject, difference). |
-| `infralens_compute_hydro` | Compute hydro | Use this for hydro output (fill, d8, accumulation, catchment, contours). |
+| `infralens_compute_hydro` | Compute hydro | Use this for hydro output (fill, d8, accumulation, catchment, contours, side-slopes). |
 | `infralens_compute_tin` | Compute tin | Use this for tin output (build). |
-| `infralens_compute_vector` | Compute vector | Use this for vector output (clip, buffer, dissolve, extract, join, nearest). |
-| `infralens_compute_cloud` | Compute cloud | Use this for cloud output (clip, dem, dsm, density). |
+| `infralens_compute_vector` | Compute vector | Use this for vector output (one or two layers). |
+| `infralens_compute_cloud` | Compute cloud | Use this for cloud output (clip, dem, dsm, density, height, count). |
 | `infralens_compute_convert` | Compute convert | Use this for convert output (convert). |
 
 ## A first pass

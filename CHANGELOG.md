@@ -4,6 +4,43 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.21
+
+- Check again: IFC takeoffs, HEC-RAS comparisons of two plans, and sloped HEC-RAS water surfaces made with
+  0.3.20 or earlier. IFC totals could count openings, storeys, or an assembly as well as its parts, and miss
+  standard walls. A plan in feet could be compared with one in metres, and water could show across a dry levee.
+- Check again: anything measured from a file whose coordinate system is in millimetres, centimetres or
+  kilometres (read as metres), or that calls its unit "Survey Foot" (read as the international foot).
+- Check again: ponding, flow paths and catchments on rasters whose cells aren't square. Earlier versions
+  could report too little water or miss narrow hollows. InfraLens now uses the
+  raster's own cells.
+- Check again: areas of hatches with an island touching the outline, of some geodatabase polygons with
+  holes, and inside outlines of more than 400,000 points. Also values from NetCDF or HDF5 grids that store
+  unsigned numbers or have empty blocks, and tables matched on ids of 17 digits or more.
+- GeoTIFFs with a mask file, or a no-data value, scale or offset in an `.aux.xml` beside them, are now
+  measured and drawn as those files say, so their heights and volumes can change. InfraLens names the file
+  it used.
+- Ask an agent for a pad's cut and fill with its side slopes down or up to the ground (Pro). If a slope
+  doesn't reach the ground, InfraLens says so. It is a preliminary QA estimate, like every volume.
+- Get cut and fill for a box or outline inside a very large classified scan, which was refused before (Pro).
+- Intersect, erase or union two polygon layers on the same projected grid, such as parcels and wetlands,
+  keeping the attributes of both. Also make grids of height above ground and point counts from a point
+  cloud. Both through an agent or the command line (Pro).
+- Comparing two PDF plan sets draws a labelled box where a picture was added, removed, moved or changed,
+  and says when one couldn't be compared (Pro).
+- Faster, with the same results: the first picture of a large GeoTIFF while its overviews are being
+  built, opening an unchanged large DXF again, comparing two large drawings, mosaics of many tiles, and
+  questions about a small area of a large raster or point cloud.
+- Table questions read numbers such as 3,923, $1,200.50 and 12% in CSV, Excel and PDF tables, and skip
+  titles above the table when the header is clear. Questions about very large CSV files take longer.
+- One bad record no longer stops a whole KML, KMZ, GPX or WKT file from opening. InfraLens reads the rest
+  and says what it skipped. GeoParquet 2.0 files open too.
+- Elevation pictures say when the ground goes past the colour scale, and a small raised pad shows its real
+  heights.
+- Fixed a rare crash when a compressed file was closed while it was still being read.
+- Preview, in the chat viewer: an agent can move the open map to its answer and mark it with pins.
+  **Back to my view** takes you back.
+
 ## 0.3.20
 
 - Look again at very large drawings, and drawings with about 50 or more kinds of block: in VS Code and
@@ -94,19 +131,3 @@ certifies nothing.
   editor's telemetry is on, it sends its version, whether it was a new install or an update, and the
   kind of editor. Never your files, paths or names. Turn it off with the `infralens.countInstall`
   setting. Windows opened at the same moment may each send it. The privacy notice is updated to match.
-
-## 0.3.12
-
-- Open large text point files (.xyz, .txt, .csv) as point clouds, and 2D arrays and points from
-  NumPy .npz archives. A LAS dataset (.lasd) offers to open the LAS/LAZ files beside it.
-- The 3D switch appears for every layer that can be seen in 3D, and orthophotos drape over the
-  terrain.
-- Point clouds: show, hide or isolate synthetic, key-point, withheld and overlap points, and colour
-  or filter by return number.
-- Agents can query LAS, LAZ and COPC files as tables, count points per class, sample many points or
-  describe several files in one call, and use CASE and FILTER in queries.
-- Large DWG and DXF drawings get a memory budget sized to your machine, and say what they left out.
-- ECW files report their placement from a world file beside them.
-- Files InfraLens opens show its icon in the Explorer, where your icon theme has none of its own.
-- Contours, drainage and ponding run faster, and the in-chat viewer sizes itself better.
-- The listing now names GeoJSON, Shapefile, KML and point clouds in its title.

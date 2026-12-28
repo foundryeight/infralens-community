@@ -2,7 +2,7 @@
 
 Choose one connection per app. Existing connections keep working through editor updates and pick up
 new versions and setting changes live, with no reconnecting or server restart.
-InfraLens 0.3.20 runs offline on your computer: it reads any local file you or your agent open,
+InfraLens 0.3.21 runs offline on your computer: it reads any local file you or your agent open,
 read-only; never credential or system files; sends none of your files anywhere, and leaves your files unchanged.
 With Pro, agents connected from your editor can also save results as new files in one folder: run
 **InfraLens: Results Folder for AI Agents** and pick it once per project. They never change or replace a file.
@@ -38,7 +38,7 @@ Choose **Claude Desktop** or **Claude Desktop (Microsoft Store)** in Connect. If
 is missing from the list, open it once and try again. Connect opens the local installer
 included with your version of InfraLens.
 Without an editor, download and open
-[`infralens-0.3.20.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.20/infralens-0.3.20.mcpb).
+[`infralens-0.3.21.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.21/infralens-0.3.21.mcpb).
 The Claude app supplies Node.js. Choose your folders, leave the key blank for Free and finish
 installing in the app. Manage the bundle in the app's extension settings.
 
@@ -116,7 +116,8 @@ The plugin also adds the InfraLens QA skill.
 
 **The InfraLens view (preview).** In the Antigravity App the plugin offers an interactive map in the
 side pane, and opens `.tif`, `.dxf`, `.dwg`, `.las` and `.laz` files you click in a chat if they are
-inside the project folder. If InfraLens cannot tell which file you clicked, it asks.
+inside the project folder. If InfraLens cannot tell which file you clicked, it asks. An agent can move
+the open map to its answer and mark it with pins. **Back to my view** returns to where you were.
 
 To use InfraLens without the view, turn the plugin off in `/plugin` and connect the server yourself:
 
