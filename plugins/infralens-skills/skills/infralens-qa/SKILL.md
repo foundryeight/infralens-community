@@ -10,7 +10,7 @@ description: Use InfraLens MCP to inspect CAD, IFC, GIS, terrain, LiDAR, HEC-RAS
 
 Reuse @root1/… paths from find (full paths to save). Compute needs an authorized outputDir in the primary root; where infralens_status says compute.enabled is false, those tools are unavailable there.
 
-- For engineering, terrain, LiDAR, CAD, IFC, GIS, hydraulic or plan-set files, ALWAYS call infralens_describe and the relevant infralens_* tool before scripting (rasterio/matplotlib/ezdxf/pyproj/laspy).
+- For folders run infralens_project_map fastScan true first. Say conflicts and joins are unchecked. Run fastScan false before linking files. For engineering, terrain, LiDAR, CAD, IFC, GIS, hydraulic or plan-set files, ALWAYS call infralens_describe and the relevant infralens_* tool before scripting (rasterio/matplotlib/ezdxf/pyproj/laspy).
 - Use infralens_snapshot to look at data instead of plotting it.
 - Coordinates and units are the file's own; InfraLens refuses a mismatch by name: do not reproject or rescale to get around it. For elevations read verticalUnitInEffect and verticalUnitBasis: an assumed unit is said, and only the user says otherwise.
 - Quote the preliminary QA estimate label for volumes and IFC takeoffs, and preliminary QA takeoff for drawings, word for word.
@@ -27,7 +27,7 @@ Reuse @root1/… paths from find (full paths to save). Compute needs an authoriz
 | `infralens_layers` | List layers and coordinate system | Use this to list the layers and quantities of a DXF, DWG or vector file instead of parsing it yourself (ezdxf, GDAL). |
 | `infralens_sample_elevation` | Elevation at a point | Use this for the elevation at a point instead of reading raster cells yourself. |
 | `infralens_profile` | Profile along a line | Use this for a cross-section or long section instead of sampling and plotting it yourself. |
-| `infralens_volume` | Cut and fill: surfaces or pad | Use this for surface or pad cut/fill instead of differencing rasters. |
+| `infralens_volume` | Cut and fill: surfaces or pad | Use this for stockpiles, zone balances and surface or pad cut/fill. |
 | `infralens_ponding` | Ponds on a surface | Use this to find where water would stand on a surface instead of writing a depression-filling script. |
 | `infralens_entity_diff` | Compare two revisions of a drawing or table | Use this to compare two revisions of a drawing, vector file or table (with "key") instead of diffing them with a script. |
 | `infralens_pdf_diff` | Compare two revisions of a PDF plan set | Use this to compare two revisions of a PDF plan set (Rev A and Rev B). |
@@ -36,9 +36,9 @@ Reuse @root1/… paths from find (full paths to save). Compute needs an authoriz
 | `infralens_attributes` | Attribute table of a vector file | Use this to find features by attribute, check a field is filled in, or read values to compare with a design. |
 | `infralens_query` | Query a table: where, group by, aggregates | Use this instead of pandas, DuckDB or a script to filter, count or total a table, points in polygons, raster statistics per zone, CAD hatches and blocks, or PDF sheets and schedules. |
 | `infralens_hecras` | HEC-RAS 2D results at a point or for a plan | Use this for what a HEC-RAS model computed instead of reading its HDF5 file yourself (h5py, rashdf). |
-| `infralens_project_map` | Map how a project's files relate | Call this first on a project folder, before describing its files one at a time: every file InfraLens reads under it and how they relate, in one answer. |
+| `infralens_project_map` | Map how a project's files relate | Call this first with fastScan true for a quick inventory. |
 | `infralens_status` | How InfraLens is running | Use this when an InfraLens tool refuses a folder, is slow, or answers from an older version, before guessing at the cause. |
-| `infralens_surface_qa` | Check a TIN or DEM for errors | Use this to check a LandXML TIN or a GeoTIFF DEM for errors before trusting its volumes. |
+| `infralens_surface_qa` | Check a TIN, DEM or scan against design | Use this for a scan against design (Pro). |
 | `infralens_alignment_profile` | Profile along an alignment | Use this for a long section, grades or cross sections along an alignment or centerline instead of stationing it yourself. |
 | `infralens_foot_check` | Check two files for a foot mix-up | Use this when two files that should line up are a few feet apart, to test for a US survey foot / international foot mix-up instead of fitting a shift yourself. |
 | `infralens_find` | Find engineering files | Use this to find engineering files by name, kind or folder. |
@@ -47,12 +47,12 @@ Reuse @root1/… paths from find (full paths to save). Compute needs an authoriz
 | `infralens_compute_hydro` | Compute hydro | Use this for hydro output (fill, d8, accumulation, catchment, contours, side-slopes). |
 | `infralens_compute_tin` | Compute tin | Use this for tin output (build). |
 | `infralens_compute_vector` | Compute vector | Use this for vector output (one or two layers). |
-| `infralens_compute_cloud` | Compute cloud | Use this for cloud output (clip, dem, dsm, density, height, count). |
+| `infralens_compute_cloud` | Compute cloud | Use this for cloud output (clip, dem, dsm, density, height, count, difference). |
 | `infralens_compute_convert` | Compute convert | Use this for convert output (convert). |
 
 ## A first pass
 
-Run `infralens_project_map` then `infralens_describe`. Use `infralens_snapshot` before and after the relevant tool.
+Describe the file. Use `infralens_snapshot` before and after the relevant tool.
 
 ## One call instead of a script
 

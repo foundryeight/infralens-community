@@ -4,6 +4,37 @@ What changed in the last 5 releases. Every release's notes are also on the exten
 Changelog tab in the editor and on the Marketplace. InfraLens gives preliminary QA estimates and
 certifies nothing.
 
+## 0.3.24
+
+- Check again: answers from an AI agent working with more than one folder. When two folders held files of the
+  same name, or after a folder was removed, earlier versions could answer from the wrong file without saying
+  so. Every file name InfraLens gives an agent now opens that same file again.
+- Check again: sloped HEC-RAS water surfaces beside levees that run along cell edges. Earlier versions could
+  blend across them. Velocities now say ft/s or m/s, or that the model doesn't declare a unit.
+- Check again: units on Excel or PDF table columns with no header. The 13th one, shown as Column M, was read
+  as metres. The numbers were right; the label wasn't.
+- Check again: comparisons of two drawings where a block's elevation changed into a Z scale of the same value.
+  They could call it unchanged. One case is still missed: a block array whose spacing changes.
+- PDF plan sets: labels with a white background no longer get a box and a slash drawn through them. InfraLens
+  says how many white shapes it left out.
+- HEC-RAS answers now say why heights have no unit, for example results in feet on a map in metres. Earlier
+  versions left the unit out without saying so.
+- `infralens residuals --tolerance` now refuses files that don't state their coordinate system or height unit,
+  and says what to add. Before, it assumed they matched.
+- Check a point cloud scan against a GeoTIFF or LandXML design: how much is within, above and below your
+  limits, the worst areas, and a difference map (Pro).
+- Measure each stockpile from one survey and its outline, and balance cut and fill by named zone (Pro).
+- Measure the true sloped area of polygons and hatches on a surface, beside the flat area (Pro).
+- Compare the ponding of a design with existing ground at full detail, up to 200 million cells (Pro). Ponding
+  pictures of very large surfaces now give full-detail numbers too, and take longer.
+- Color parcels, lines and points in a map picture by category, number range or your own rules, with a legend
+  that counts every group (Pro).
+- The new measurements work through an agent or the command line. Every quantity is a preliminary QA estimate.
+- Faster, with the same results: opening large DXF drawings, PDF plan sets, HEC-RAS plans, LandXML files, Esri
+  file geodatabases and JPEG 2000 images, drawings with very large block arrays, and large drawings in chat.
+- Comparing two files with different names, such as `parcels_v1.shp` and `parcels_v2.shp`, now shows only
+  what really changed.
+
 ## 0.3.21
 
 - Check again: IFC takeoffs, HEC-RAS comparisons of two plans, and sloped HEC-RAS water surfaces made with
@@ -104,30 +135,3 @@ certifies nothing.
   editor, add `chat-viewer` to `infralens.previewFeatures`.
 - Preview, in the chat viewer: large drawings show every line in 3D. If drawing gets slow, the smallest
   lines are hidden while you move, InfraLens says how many, and they come back when you stop.
-
-## 0.3.13
-
-- Cut and fill between simple surfaces of a few triangles is now accurate without choosing a cell
-  size. Earlier versions could be off by 20 % or more. InfraLens also says when a cell size you
-  choose is coarse for the shape.
-- Large GeoTIFFs, raster statistics and drawings with many curves or hatches open and answer faster.
-  If something looks wrong, add `core-wasm-off` to the `infralens.previewFeatures` setting to go
-  back, and tell us.
-- Snapshots can show two to four maps side by side, with the same extent and matching colours.
-- Raster clips and differences are saved at full size, up to 4 GB.
-- Compare two revisions of a table row by row, even between formats such as CSV and Parquet.
-- Check a GeoTIFF terrain for holes, steps and spikes, and a LandXML design for possible file
-  problems before you transfer it.
-- Agents can read block attributes from DWG and DXF drawings, and sample up to 200,000 points at once.
-- Ponding works on a large terrain's own cells. Give a coarser cell size for a quicker answer.
-- PDF sheet numbers are read from their title block labels, and changed pictures are reported.
-- A damaged hatch in a DXF no longer freezes InfraLens, and very dense drawings no longer go blank
-  in the in-chat 3D view.
-- Other programs can save over a raster while it is open in InfraLens.
-- Very large unsigned whole numbers in Parquet tables no longer show as negative.
-- The Claude Code plugin explains what to do when Node.js is missing, and installs nothing without a
-  yes.
-- InfraLens now counts updates as well as installs. Once for each new version, and only while your
-  editor's telemetry is on, it sends its version, whether it was a new install or an update, and the
-  kind of editor. Never your files, paths or names. Turn it off with the `infralens.countInstall`
-  setting. Windows opened at the same moment may each send it. The privacy notice is updated to match.
