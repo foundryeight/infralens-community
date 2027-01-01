@@ -56,7 +56,7 @@ in the Command Palette. Choose your app and confirm. For Claude Code,
 start a new session once after first connecting. For the Claude app, finish installing in the app.
 
 **Claude app without an editor** — Download and open
-[`infralens-0.3.24.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.24/infralens-0.3.24.mcpb).
+[`infralens-0.3.25.mcpb`](https://github.com/foundryeight/infralens-community/releases/download/v0.3.25/infralens-0.3.25.mcpb).
 Choose your project folder in the app and finish the installation.
 
 ### Claude Code
@@ -89,7 +89,7 @@ gemini extensions install https://github.com/foundryeight/infralens-community
 InfraLens Free needs no key. For the tools of InfraLens Pro, see the
 [plans](https://www.foundryeight.com/infralens/pricing/?utm_source=github&utm_medium=listing&utm_campaign=infralens).
 
-The current release is **0.3.24**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
+The current release is **0.3.25**: see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 InfraLens is a free preview. Results are preliminary QA estimates: not sealed engineering data, not
 for bidding or construction.
